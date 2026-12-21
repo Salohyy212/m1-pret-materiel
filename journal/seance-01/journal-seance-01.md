@@ -32,10 +32,10 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. tentative de validation avec Le W3C, interrompue par une erreur 503 |
-|22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email, for, id, name. |
-|22h28-23h20 | 3 |Intégration du CDN Bootstrap 5.3.3 dans les deux pages; Création d'une barre de navigation responsive avec une marque et deux liens; Mise en forme du tableau avec les classes Bootstrap; Ajout de badges colorés pour représenter l'état des équipements; Mise en forme des champes du formulaire et disposition des dates sur deux colonnes à partir du breakpoint md. et ajout d'un footer commun aux deux pages. |Difficulté à me rappeler certaines classes Bootstrap et leur fonctionnement, notamment celles de la navbar et du menu repliable. |Utilisation des explications et exemples de l'IA pour comprendre la structure de la navbar, les classes Bootstrap et leur rôle dans la mise en forme des composants. |
-| | 4 | | | |
+| 19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. tentative de validation avec Le W3C, interrompue par une erreur 503 |
+| 22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email, for, id, name. |
+| 22h28-23h20 | 3 |Intégration du CDN Bootstrap 5.3.3 dans les deux pages; Création d'une barre de navigation responsive avec une marque et deux liens; Mise en forme du tableau avec les classes Bootstrap; Ajout de badges colorés pour représenter l'état des équipements; Mise en forme des champes du formulaire et disposition des dates sur deux colonnes à partir du breakpoint md. et ajout d'un footer commun aux deux pages. |Difficulté à me rappeler certaines classes Bootstrap et leur fonctionnement, notamment celles de la navbar et du menu repliable. |Utilisation des explications et exemples de l'IA pour comprendre la structure de la navbar, les classes Bootstrap et leur rôle dans la mise en forme des composants. |
+| 23h49-00h10 | 4 | Test du responsive des pages liste.html et formulaire.html aux largeurs de 360 px, 768 px et 1280 px. Réalisation et enregistrement de six captures d'écran dans le dossier captures/. | Le tableau dépassait la largeur de l'écran sur mobile et certaines colonnes n'étaient pas visibles immédiatement. | Vérification de la classe table-responsive permettant le défilement horizontal du tableau sur les petits écrans. Aucun changement supplémentaire nécessaire. Vérification du comportement de la navbar avec navbar-expand-lg. |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse : 
+> Réponse : La navigation se replie en dessous de 992 px, c'est la classe navbar-expand-lg qui commande ce seuil.
 
 ---
 
@@ -83,14 +83,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 3
 
-- **Partie / niveau** : Partie 3 / Niveau 2 - Intégration de Boostrap 5.3.3
+- **Partie / niveau** : Partie 3 / Niveau 2 - Intégration de Bootstrap 5.3.3
 - **Essai seul avant le prompt** : Tentative de création de la navbar Bootstrap à partir des connaissances acquises et des consignes du TP. J'avais compris les éléments à réaliser, mais j'avais des difficultés à me rappeler les classes Bootstrap nécessaires et leur utilisation.
 - **Prompt envoyé** : Présentation de mes fichiers liste.html et formulaire.html pour demander de l'aide dans leur mise en forme avec Bootstrap 5.3.3, conformément au cahier des charges.
 - **Réponse retenue** : Explications et exemples concernant la création d'une navbar responsive, la mise en forme du tableau avec les classes Bootstrap, l'utilisation des badges colorés, la mise en forme des champs du formulaire, l'organisation des dates avec le système de grille et l'ajout d'un footer.
 - **Réponse rejetée ou modifiée** : Les exemples proposés ont été adaptés à mes fichiers existants. J'ai conservé les données et la structure de mes pages tout en intégrant les classes Bootstrap nécessaires. Une correction a également été apportée à l'utilisation de la classe active dans la navbar du formulaire.
-- **Vérification effectuée** : Comparaison des deux pages avec les sept exigences du cahier des charges. Vérification des classes utilisées et correction de la navigation active. Les tests responsive complets restent à effectuer dans la partie 4.
+- **Vérification effectuée** : Comparaison des deux pages avec les sept exigences du cahier des charges. Vérification des classes utilisées et correction de la navigation active. les tests responsive ont été effectués dans la partie 4
 - **Apprentissage** : J'ai découvert comment utiliser les classes Bootstrap pour améliorer la présentation d'une page HTML, notamment avec la navbar, les tableaux, les badges, les formulaires et le système de grille. Certaines classes et leur fonctionnement restent à approfondir.
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 4 / Niveau 2 - Tests responsive
+- **Essai seul avant le prompt** : Réalisation des tests aux différentes largeurs d'écran et observation du comportement des pages.
+- **Prompt envoyé** : Question sur le débordement apparent du tableau sur mobile et sur le fonctionnement de table-responsive.
+- **Réponse retenue** : Explication du défilement horizontal du tableau et du comportement attendu sur un petit écran. Rappel du breakpoint de la classe navbar-expand-lg.
+- **Réponse rejetée ou modifiée** : Aucune correction de code nécessaire, car le défilement horizontal fonctionnait correctement.
+- **Vérification effectuée** : Tests à 360 px, 768 px et 1280 px sur les deux pages, avec six captures enregistrées.
+- **Apprentissage** : J'ai compris qu'un tableau qui dépasse visuellement la largeur d'un écran mobile n'est pas nécessairement une erreur si le défilement horizontal permet d'accéder à toutes les colonnes.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -104,8 +113,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 |Même référence pour les trois équipements|références répétées|Attribuer une référence unique à chaque équipement|vérifier les données du tableau|
 |Absence de "header" autour du titre et de la navigation|Mauvaise interprétation du squelette fourni|Ajouter "header" autour du titre et de nav|Vérifier chaque emplacement à compléter dans les consignesavant de coder|
 |Difficulté à retrouver les classes Boostrap nécessaires à la navbar |Méconnaissance de certaines classes et de leur rôle|Utiliser les classes navbar, navbar-toggler, navbar-expand-lg et collapse|Revoir la documentation Boostrap et s'entraîner à constrire un navbar|
-|Utilisation de active comme attribut HTML|Confusion entre un attribut HTML et une classe CSS|Remplacer par class="nav-link-active|Vérifier que les classes Bootstrap sont placées dans l'attribut class|
-
+|Utilisation de active comme attribut HTML|Confusion entre un attribut HTML et une classe CSS|Remplacer par class="nav-link active|Vérifier que les classes Bootstrap sont placées dans l'attribut class|
+|Le tableau dépasse la largeur de l'écran sur mobile|Le tableau contient plusieurs colonne qui ne tiennent pas dans 360px|Utilisation de table-responsive pour permettre le défilement forizontal ce qui a déja été implémenter pour eviter ce genre de cas|Toujours entourer les tableaux Boostrap d'un conteneur table-responsive pour les petis écrans|
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
