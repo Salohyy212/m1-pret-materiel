@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. tentative de validation avec Le W3C, interrompue par une erreur 503 |
-| | 2 | | | |
+|22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email, for, id, name. |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,11 +49,11 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse :`id` identifie un élément dans la page HTML, pour associer un label à un champ tandis que `name` définit le nom de la donnée transmise au serveur lors de l'envoi du formulaire. C'est donc `name` qui sera utilisé par PHP pour récupérer les valeurs.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : 
 
 ---
 
@@ -73,13 +73,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 2 / Niveau 1 - Formulaire HTML
+- **Essai seul avant le prompt** :Création individuelle du formulaire dans formulaire.html à partir des consignes du TP. Les différents champs ont été ajoutés et les premiers tests ont été réalisés dans le navigateur.
+- **Prompt envoyé** : Présentation de mon code formulaire.html pour vérifier sa structure et demander une correction des éventuelles erreurs.
+- **Réponse retenue** : Explications et vérifications concernant les attributs required, type="email", for, id et name. Correction du nom de la donnée de l'emprunteur et ajout d'une option vide dans la liste des équipements pour obliger l'utilisateur à faire un choix.
+- **Réponse rejetée ou modifiée** : Aucune réponse importante rejetée. Les corrections proposées ont été retenues pour améliorer la cohérence et le fonctionnement du formulaire.
+- **Vérification effectuée** : Test de la validation des champs obligatoires, saisie d'une adresse e-mail incorrecte et vérification de l'association entre les labels et les champs. Les trois tests ont fonctionné.
+- **Apprentissage** : J'ai compris comment créer un formulaire HTML, utiliser les champs adaptés à chaque donnée et distinguer id, qui identifie un élément dans la page, de name, qui permet de transmettre les données au serveur.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
