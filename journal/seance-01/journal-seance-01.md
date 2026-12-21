@@ -103,6 +103,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 |Liens directement placés dans ul | Absence de li | Placer chaque lien dans un élément li | Se rappeler qu'une liste ul contient des éléments li |
 |Même référence pour les trois équipements|références répétées|Attribuer une référence unique à chaque équipement|vérifier les données du tableau|
 |Absence de "header" autour du titre et de la navigation|Mauvaise interprétation du squelette fourni|Ajouter "header" autour du titre et de nav|Vérifier chaque emplacement à compléter dans les consignesavant de coder|
+|Difficulté à retrouver les classes Boostrap nécessaires à la navbar |Méconnaissance de certaines classes et de leur rôle|Utiliser les classes navbar, navbar-toggler, navbar-expand-lg et collapse|Revoir la documentation Boostrap et s'entraîner à constrire un navbar|
+|Utilisation de active comme attribut HTML|Confusion entre un attribut HTML et une classe CSS|Remplacer par class="nav-link-active|Vérifier que les classes Bootstrap sont placées dans l'attribut class|
 
 ---
 
