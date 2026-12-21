@@ -20,7 +20,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | Structure d'une page HTML | ☐ | ☒ | ☐ | ☐ |
 | Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
 | Grille Bootstrap | ☐ | ☒ | ☐ | ☐ |
 | Tests responsive | ☐ | ☒ | ☐ | ☐ |
 
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. tentative de validation avec Le W3C, interrompue par une erreur 503 |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule. La balise `thead` contient l'en-tête du tableau, notamment les titres des colonnes, tandis que `tbody` contient les lignes de données du tableau.  
+
+
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
@@ -61,13 +63,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 1 / Niveau 1 - HTML sémantique.
+- **Essai seul avant le prompt** (durée, résultat) : Travail individuel sur le squelette "liste.html", avec tentative de compléter les éléments manquants et de construire le tableau.
+- **Prompt envoyé** : Demande de correction de mon code HTML c'est-à-dire des trous que j'ai rempli et demande d'explication des éléments incorrects.
+- **Réponse retenue** (résumé) : Explications sur les balises ul, li, header, nav, les attributs lang et charset, les références des équipements et les liens vers detail.html.
+- **Réponse rejetée ou modifiée**, avec la raison : La première suggestion indiquant que header n'était pas nécessaire a été réexaminée après vérification du squelette original du TP. Celui-ci prévoyait explicitement une balise header autour du titre et de la navigation. J'ai donc corrigé ma structure en conséquence.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Tentative d'accès au validateur W3C, mais le serveur a retourné une erreur 503. La validation reste à effectuer
+- **Apprentissage** (une phrase, avec vos mots) : Révision et consolidation des connaissances sur les balises HTML sémantiques. Rappel des bonnes pratiques pour structurer une liste de navigation et un tableau HTML. 
 
 ### Échange n° 2
 
@@ -87,7 +89,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+|Liens directement placés dans ul | Absence de li | Placer chaque lien dans un élément li | Se rappeler qu'une liste ul contient des éléments li |
+|Même référence pour les trois équipements|références répétées|Attribuer une référence unique à chaque équipement|vérifier les données du tableau|
+|Absence de "header" autour du titre et de la navigation|Mauvaise interprétation du squelette fourni|Ajouter "header" autour du titre et de nav|Vérifier chaque emplacement à compléter dans les consignesavant de coder|
 
 ---
 
