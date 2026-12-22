@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. tentative de validation avec Le W3C, interrompue par une erreur 503 |
+| 19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. utilisation de HTML validate en local pous la validation des fichiers HTML. |
 | 22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email", for, id, name. |
 | 22h28-23h20 | 3 |Intégration du CDN Bootstrap 5.3.3 dans les deux pages; Création d'une barre de navigation responsive avec une marque et deux liens; Mise en forme du tableau avec les classes Bootstrap; Ajout de badges colorés pour représenter l'état des équipements; Mise en forme des champs du formulaire et disposition des dates sur deux colonnes à partir du breakpoint md. et ajout d'un footer commun aux deux pages. |Difficulté à me rappeler certaines classes Bootstrap et leur fonctionnement, notamment celles de la navbar et du menu repliable. |Utilisation des explications et exemples de l'IA pour comprendre la structure de la navbar, les classes Bootstrap et leur rôle dans la mise en forme des composants. |
 | 23h49-00h10 | 4 | Test du responsive des pages liste.html et formulaire.html aux largeurs de 360 px, 768 px et 1280 px. Réalisation et enregistrement de six captures d'écran dans le dossier captures/. | Le tableau dépassait la largeur de l'écran sur mobile et certaines colonnes n'étaient pas visibles immédiatement. | Vérification de la classe table-responsive permettant le défilement horizontal du tableau sur les petits écrans. Aucun changement supplémentaire nécessaire. Vérification du comportement de la navbar avec navbar-expand-lg. |
@@ -149,55 +149,55 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> main : contenu principal; header : en-tête de la page; nav : zone de navigation; footer : pied de page.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> parce que cela associe explicitement le texte du label au champ étant donné que for dans labeldoit correspondre à l'id du champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> à 500 px : la colonne occupe toute la largeur disponible ; à 900 px : la colonne occupe 50 % de la largeur disponible
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container : largeur maximal adaptée au différents breakpoints et container-fluid : occupe 100 % de la largeur disponible je penses.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> cela dépend de plusieur facteurs comme : la spécificité des sélecteurs CSS, l'ordre de chargements des feuilles de style lorsque les r-gles ont la même importance et la même spécificité et l'utilisation éventuelle de !important. Par exemple, si Bootstrap et style.css définissent la même propriété avec des sélecteurs de même spécificité, et que style.css est chargé après Bootstrap, c'est généralement style.css qui l'emporte.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Intérêt : gagner du temps dans le développement, disposer de composants et de classes déja prêts, faciliter la création d'interface responsive et uniformiser l'apparence du site. Concernant le coût, il y a une augmentation possible du poids des fichiers CSS et javascript et nécessité d'apprendre les classes et conventions du framework.
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Structure des balises HTML sémantiques, fonctionnement de la grille Boostrap avec les classes container, row et col, notamment la façon dont les colonnes s'adaptent selon la largeur de l'écran.
+- **Une notion encore floue** : La priorité des règles CSS et le fonctionnement de la spécificité lorsqu'il y a plusieurs styles qui ciblent le même élément.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Part du travail assistée par l'IA** (estimation en %) : 40 %
+- **Question à poser en début de séance 2** : Comment mieux comprendre JavaScript et apprendre à manipuler les éléments HTML du DOM de manière autonome ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
