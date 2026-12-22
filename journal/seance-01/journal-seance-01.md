@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
-| **Date** | 21/12/2026 |
+| **Date** | 21/12/2026 - 22/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email, for, id, name. |
 | 22h28-23h20 | 3 |Intégration du CDN Bootstrap 5.3.3 dans les deux pages; Création d'une barre de navigation responsive avec une marque et deux liens; Mise en forme du tableau avec les classes Bootstrap; Ajout de badges colorés pour représenter l'état des équipements; Mise en forme des champes du formulaire et disposition des dates sur deux colonnes à partir du breakpoint md. et ajout d'un footer commun aux deux pages. |Difficulté à me rappeler certaines classes Bootstrap et leur fonctionnement, notamment celles de la navbar et du menu repliable. |Utilisation des explications et exemples de l'IA pour comprendre la structure de la navbar, les classes Bootstrap et leur rôle dans la mise en forme des composants. |
 | 23h49-00h10 | 4 | Test du responsive des pages liste.html et formulaire.html aux largeurs de 360 px, 768 px et 1280 px. Réalisation et enregistrement de six captures d'écran dans le dossier captures/. | Le tableau dépassait la largeur de l'écran sur mobile et certaines colonnes n'étaient pas visibles immédiatement. | Vérification de la classe table-responsive permettant le défilement horizontal du tableau sur les petits écrans. Aucun changement supplémentaire nécessaire. Vérification du comportement de la navbar avec navbar-expand-lg. |
-| | 5 | | | |
+| 13h49-14h13 | 5 | Création de detail.html à partir de la maquette. Ajout des informations sur l'équipement, du badge de disponibilité, du lien d'emprunt et de l'historique des prêts. | Aucne difficulté particulière| Non applicable |
 | | 6 | | | |
 
 ### Questions posées par le TP
