@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
 | **Date** | 21/12/2026 - 22/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
@@ -33,11 +33,11 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 19h35-20h10 | 1 |Travail sur "liste.html", structuration de la navigation avec <ul> et <li>, création du tableau et rappel et compréhension des balises HTML sémantiques | Hésitation sur charset, meta viewport et structure header/nav; problème d'accès au validateur W3C | Explication sur les attributs HTML et les balises sémantiques.Correction du structure après vérification du squelette du TP. tentative de validation avec Le W3C, interrompue par une erreur 503 |
-| 22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email, for, id, name. |
-| 22h28-23h20 | 3 |Intégration du CDN Bootstrap 5.3.3 dans les deux pages; Création d'une barre de navigation responsive avec une marque et deux liens; Mise en forme du tableau avec les classes Bootstrap; Ajout de badges colorés pour représenter l'état des équipements; Mise en forme des champes du formulaire et disposition des dates sur deux colonnes à partir du breakpoint md. et ajout d'un footer commun aux deux pages. |Difficulté à me rappeler certaines classes Bootstrap et leur fonctionnement, notamment celles de la navbar et du menu repliable. |Utilisation des explications et exemples de l'IA pour comprendre la structure de la navbar, les classes Bootstrap et leur rôle dans la mise en forme des composants. |
+| 22h10-22h25 | 2 |Création du formulaire HTML avec les champs de saisie, le choix d'équipement, les dates et les remarques. Tests de validation native et association des labels.|Vérification du fonctionnement des champs obligatoires et de l'identification des données.|Utilisation de required, type="email", for, id, name. |
+| 22h28-23h20 | 3 |Intégration du CDN Bootstrap 5.3.3 dans les deux pages; Création d'une barre de navigation responsive avec une marque et deux liens; Mise en forme du tableau avec les classes Bootstrap; Ajout de badges colorés pour représenter l'état des équipements; Mise en forme des champs du formulaire et disposition des dates sur deux colonnes à partir du breakpoint md. et ajout d'un footer commun aux deux pages. |Difficulté à me rappeler certaines classes Bootstrap et leur fonctionnement, notamment celles de la navbar et du menu repliable. |Utilisation des explications et exemples de l'IA pour comprendre la structure de la navbar, les classes Bootstrap et leur rôle dans la mise en forme des composants. |
 | 23h49-00h10 | 4 | Test du responsive des pages liste.html et formulaire.html aux largeurs de 360 px, 768 px et 1280 px. Réalisation et enregistrement de six captures d'écran dans le dossier captures/. | Le tableau dépassait la largeur de l'écran sur mobile et certaines colonnes n'étaient pas visibles immédiatement. | Vérification de la classe table-responsive permettant le défilement horizontal du tableau sur les petits écrans. Aucun changement supplémentaire nécessaire. Vérification du comportement de la navbar avec navbar-expand-lg. |
-| 13h49-14h13 | 5 | Création de detail.html à partir de la maquette. Ajout des informations sur l'équipement, du badge de disponibilité, du lien d'emprunt et de l'historique des prêts. | Aucne difficulté particulière| Non applicable |
-| | 6 | | | |
+| 13h49-14h13 | 5 | Création de detail.html à partir de la maquette. Ajout des informations sur l'équipement, du badge de disponibilité, du lien d'emprunt et de l'historique des prêts. | Aucune difficulté particulière| Non applicable |
+| 14h54-15h24 | 6 | Réalisation du défi A : ajout d'un bouton de changement de thème dans la navbar. Utilisation de data-bs-theme pour passer du thème clair au thème sombre et ajout d'icônes soleil/lune avec Bootstrap Icons. |Compréhension de l'enchaînement des instructions Javascript et de la modification des classes de l'icône | Utilisation de getElementById(), addEventListener(), getAttribute(), setAttribute() et classList. |
 
 ### Questions posées par le TP
 
@@ -101,6 +101,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : Tests à 360 px, 768 px et 1280 px sur les deux pages, avec six captures enregistrées.
 - **Apprentissage** : J'ai compris qu'un tableau qui dépasse visuellement la largeur d'un écran mobile n'est pas nécessairement une erreur si le défilement horizontal permet d'accéder à toutes les colonnes.
 
+### Échange n° 5
+
+- **Partie / niveau** : Partie 6 / Niveau 3 - Défi A : Thème sombre
+- **Essai seul avant le prompt** : Début de réalisation du bouton de changement de thème dans la navbar de liste.html.
+- **Prompt envoyé** : Demande d'aide pour mettre en place un bouton permettant de basculer entre les thèmes clair et sombre avec Bootstrap et JavaScript.
+- **Réponse retenue** : Explications et proposition d'une solution utilisant data-bs-theme et JavaScript pour gérer le changement de thème ainsi que l'icône associée.
+- **Réponse rejetée ou modifiée** : Adaptation de la solution à la structure existante de la page et utilisation de Bootstrap Icons pour améliorer l'affichage du bouton.
+- **Vérification effectuée** : Test du changement de thème et de l'actualisation de l'icône dans le navigateur.
+- **Apprentissage** : Compréhension du changement de thème avec Bootstrap et de l'utilisation de JavaScript pour gérer les interactions avec les éléments HTML
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -112,17 +122,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 |Liens directement placés dans ul | Absence de li | Placer chaque lien dans un élément li | Se rappeler qu'une liste ul contient des éléments li |
 |Même référence pour les trois équipements|références répétées|Attribuer une référence unique à chaque équipement|vérifier les données du tableau|
 |Absence de "header" autour du titre et de la navigation|Mauvaise interprétation du squelette fourni|Ajouter "header" autour du titre et de nav|Vérifier chaque emplacement à compléter dans les consignesavant de coder|
-|Difficulté à retrouver les classes Boostrap nécessaires à la navbar |Méconnaissance de certaines classes et de leur rôle|Utiliser les classes navbar, navbar-toggler, navbar-expand-lg et collapse|Revoir la documentation Boostrap et s'entraîner à constrire un navbar|
+|Difficulté à retrouver les classes Bootstrap nécessaires à la navbar |Méconnaissance de certaines classes et de leur rôle|Utiliser les classes navbar, navbar-toggler, navbar-expand-lg et collapse|Revoir la documentation Bootstrap et s'entraîner à constrire une navbar|
 |Utilisation de active comme attribut HTML|Confusion entre un attribut HTML et une classe CSS|Remplacer par class="nav-link active|Vérifier que les classes Bootstrap sont placées dans l'attribut class|
-|Le tableau dépasse la largeur de l'écran sur mobile|Le tableau contient plusieurs colonne qui ne tiennent pas dans 360px|Utilisation de table-responsive pour permettre le défilement forizontal ce qui a déja été implémenter pour eviter ce genre de cas|Toujours entourer les tableaux Boostrap d'un conteneur table-responsive pour les petis écrans|
+|Le tableau dépasse la largeur de l'écran sur mobile|Le tableau contient plusieurs colonne qui ne tiennent pas dans 360px|Utilisation de table-responsive pour permettre le défilement horizontal ce qui a déja été implémenter pour eviter ce genre de cas|Toujours entourer les tableaux Bootstrap d'un conteneur table-responsive pour les petis écrans|
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Ajout de l'attribut data-bs-theme="light" à la balise <html> pour définir le thème initial. Ajout d'un bouton dans la barre de navigation de liste.html, formulaire.html et detail.html. Utilisation de JavaScript pour détecter le clic, lire le thème actif et basculer entre les thèmes clair et sombre. Ajout de Bootstrap Icons pour afficher une icône soleil ou lune selon le thème.
+- **Résultat** (captures dans `journal/seance-01/captures/`) :Le changement de thème fonctionne correctement. L'icône change également en fonction du thème actif.
+- **Limites constatées** :  Le choix du thème n'est pas conservé après le rechargement de la page ou lors de la navigation vers une autre page.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
