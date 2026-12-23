@@ -1,4 +1,45 @@
-﻿<!DOCTYPE html>
+﻿<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+if (!$id || $id < 1) {
+    http_response_code(404);
+    exit('Équipement introuvable.');
+}
+
+$requete = $pdo->prepare("
+    SELECT *
+    FROM equipements
+    WHERE id = :id
+");
+
+$requete->execute([
+    'id' => $id
+]);
+
+$equipement = $requete->fetch();
+
+if (!$equipement) {
+    http_response_code(404);
+    exit('Équipement introuvable.');
+}
+$requete = $pdo->prepare("
+    SELECT *
+    FROM prets
+    WHERE equipement_id = :equipement_id
+    ORDER BY date_sortie DESC
+");
+
+$requete->execute([
+    'equipement_id' => $id
+]);
+
+$prets = $requete->fetchAll();
+?>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -50,17 +91,44 @@
     <a href="liste.php">Retour Ã  la liste</a>
     <section class = "card mt-3">
         <div class="card-body">
-            <h1 class ="h4">VP-001 Â· VidÃ©oprojecteur</h1>
-            <span class="badge bg-success">Disponible</span>
-            <p>Salle B12 Â· achetÃ© en 2023</p>
-            <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
+            <h1 class="h4">
+                <?= e($equipement['reference']) ?> ·
+                <?= e($equipement['designation']) ?>
+            </h1>
+
+            <span class="badge bg-secondary">
+                <?= e($equipement['etat']) ?>
+            </span>
+
+            <?php if ($equipement['etat'] === 'Disponible'): ?>
+                <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>"
+                class="btn btn-primary">
+                    Emprunter
+                </a>
+            <?php endif; ?>
         </div>
     </section>
     <div>
         <h2>Historique des prÃªts</h2>
         <ul class="list-group">
-            <li class="list-group-item">Rakoto Â· 12/11 â†’ 14/11</li>
-            <li class="list-group-item">Rasoa Â· 03/11 â†’ 05/11</li>
+            <?php if (empty($prets)): ?>
+                <li class="list-group-item">
+                    Aucun prêt enregistré pour cet équipement.
+                </li>
+            <?php else: ?>
+                <?php foreach ($prets as $pret): ?>
+                    <li class="list-group-item">
+                        <?= e($pret['emprunteur']) ?>
+                        · <?= e($pret['date_sortie']) ?>
+                        → <?= e($pret['date_retour_prevue']) ?>
+
+                        <?php if ($pret['date_retour_effective'] !== null): ?>
+                            · Retour effectif :
+                            <?= e($pret['date_retour_effective']) ?>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </ul>
     </div>
     </main>

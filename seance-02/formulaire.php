@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new PDOException("L'équipement n'est plus disponible.");
         }
             $pdo->commit();
-        header('Location: liste.php');
+        header('Location: detail.php?id=' . (int) $valeurs['equipement']);
         exit;
         } catch (PDOException $e) {
             $pdo->rollBack();
