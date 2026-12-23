@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|14h46 - 15h15 | 1 | Création du schéma SQLite avec les tables equipements et prets, définition des contraintes et insertion des données initiales. Configuration de la connexion PDO dans inc/db.php, puis création de init.php pour exécuter le schéma et compter les équipements. Exécution du script à deux reprises pour vérifier la réinitialisation de la base. | Aucune difficulté majeure | Non applicable |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Lors de la première exécution de php init.php, la base de données est créée avec les deux tables et les données initiales sont insérées. Lors de la deuxième exécution, les tables existantes sont supprimées puis recréées grâce aux instructions DROP TABLE IF EXISTS. Le résultat reste donc le même : 4 équipements. PDO::ERRMODE_EXCEPTION permet de déclencher une exception lorsqu'une erreur survient lors d'une opération sur la base de données. Le fichier .sqlite n'est pas versionné parce qu'il contient la base de données générée localement.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 1 / Niveau 2 – Mise en place de la base SQLite et connexion avec PDO.
+- **Essai seul avant le prompt** : Création du schéma SQL et première rédaction des fichiers `schema.sql` `db.php` et `init.php` à partir des consignes du TP.
+- **Prompt envoyé** : Demande d'explications concernant le fonctionnement des méthodes PDO utilisées dans `init.php`.
+- **Réponse retenue (résumé)** : Explications sur les méthodes `exec()`, `query()` et `fetchColumn()`, ainsi que sur la configuration de la connexion PDO.
+- **Réponse rejetée ou modifiée, avec la raison** : Quelques éléments de code ont été ajustés après clarification et vérification.
+- **Vérification effectuée** : Exécution de `init.php` à deux reprises. Les deux exécutions ont affiché `Base créée : 4 équipements`.
+- **Apprentissage** : Meilleure compréhension du fonctionnement de PDO et de son utilisation pour communiquer avec une base SQLite.
 
 ### Échange n° 2
 
