@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
-| **Date** | 22/12/2026 |
+| **Date** | 22/12/2026 - 23/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -32,8 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |14h46 - 15h15 | 1 | Création du schéma SQLite avec les tables equipements et prets, définition des contraintes et insertion des données initiales. Configuration de la connexion PDO dans inc/db.php, puis création de init.php pour exécuter le schéma et compter les équipements. Exécution du script à deux reprises pour vérifier la réinitialisation de la base. | Aucune difficulté majeure | Non applicable |
-| | 2 | | | |
-| | 3 | | | |
+| 15h49 – 16h20 | 2 | Mise en place de l'affichage dynamique des équipements dans `liste.php` à l'aide de PDO et d'une boucle `foreach`. Ajout des badges de couleur selon l'état, du message « Aucun équipement » si la liste est vide et des liens vers les pages de détail. Correction de l'encodage UTF-8. | Compréhension de la condition permettant de choisir la classe Bootstrap selon l'état. | Explication du fonctionnement de `if`, `elseif` et `else`, puis intégration et vérification du code. |
+|17h49 - 19h49 | 3 | Création du formulaire dynamique de prêt avec récupération des équipements disponibles depuis SQLite. Mise en place de la conservation des valeurs saisies, des validations côté serveur (nom, e-mail, dates et disponibilité de l'équipement), puis insertion du prêt et mise à jour de l'état de l'équipement dans une transaction PDO. Ajout de la redirection après enregistrement et réalisation des tests fonctionnels et de sécurité. | Compréhension de la conservation des valeurs après soumission, de la transaction PDO et de la vérification de la disponibilité réelle de l'équipement. | Explications progressives, correction du code et tests dans le navigateur, notamment avec la modification de l'identifiant envoyé depuis les outils de développement. |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -47,11 +47,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : `<?= ... ?>` est une syntaxe courte permettant d'afficher directement le résultat d'une expression. Elle équivaut à `<?php echo ... ?>`juste celui-ci utilise l'insctruction echo. `(int)` permet de convertir l'identifiant en entier avant de l'insérer dans l'URL, afin de garantir qu'il soit transmis sous forme numérique.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Après un enregistrement réussi, la redirection vers liste.php permet à F5 de recharger la page sans renvoyer le formulaire. Sans redirection, le navigateur pourrait proposer de renvoyer les données POST, ce qui risquerait de créer un doublon.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Les erreurs concernant le nom, l'e-mail, les dates et l'équipement sont affichées. | Oui |
+| E-mail invalide | La validation avec FILTER_VALIDATE_EMAIL est intégrée ; l'e-mail vide est également rejeté. | Oui, validation vérifiée |
+| Retour antérieur à la sortie | Un message d'erreur spécifique est affiché et les valeurs saisies sont conservées. | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Le prêt est enregistré et l'équipement choisi passe à l'état « Prêté ». | Oui |
+| Actualisation (F5) après enregistrement | Après l'enregistrement, redirection automatique vers liste.php. L'actualisation de cette page ne renvoie pas le formulaire. | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Le serveur refuse l'enregistrement et affiche « L'équipement choisi n'est pas disponible. ». | Oui |
 
 ---
 
@@ -112,13 +112,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+ **Partie / niveau** : Partie 2 / Niveau 1 – Affichage dynamique de la liste.
+- **Essai seul avant le prompt** : Mise en place de la requête PDO et de la boucle `foreach` pour afficher les équipements.
+- **Prompt envoyé** : Demande d'aide pour comprendre et intégrer les conditions permettant d'afficher les badges de couleur selon l'état des équipements.
+- **Réponse retenue (résumé)** : Explications sur les conditions `if`, `elseif`, `else` et leur utilisation pour choisir les classes Bootstrap.
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune.
+- **Vérification effectuée** : Test de `liste.php` dans le navigateur. Vérification des quatre équipements, des couleurs, des liens et de l'affichage UTF-8.
+- **Apprentissage** : Compréhension de l'affichage dynamique avec PHP, des boucles et des conditions.
+
+### Échange n° 3
+
+ **Partie / niveau** : Partie 2 / Niveau 1 – Création et traitement du formulaire de prêt
+- **Essai seul avant le prompt** : connexion PDO, récupération des équipements disponibles et début de la génération dynamique du formulaire.
+- **Prompt envoyé** : Demandes d'explications et d'accompagnement pour la génération des options du formulaire, la conservation des valeurs saisies, les validations côté serveur et l'enregistrement transactionnel d'un prêt.
+- **Réponse retenue (résumé)** : Explications sur $_POST, $_GET, trim(), filter_var(), les requêtes préparées, les transactions PDO, rowCount() et la redirection après un POST.
+- **Réponse rejetée ou modifiée, avec la raison** : Ajustements du code après clarification, notamment pour conserver les valeurs du formulaire et vérifier que l'équipement est toujours disponible avant de valider la transaction.
+- **Vérification effectuée** : Tests du formulaire vide, des dates incohérentes, d'un prêt valide, de l'actualisation après enregistrement et de la modification de l'identifiant de l'équipement dans les outils de développement.
+- **Apprentissage** : Compréhension du traitement d'un formulaire POST, de la validation côté serveur, de l'utilisation d'une transaction pour maintenir la cohérence des données et du principe POST/Redirect/GET.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
