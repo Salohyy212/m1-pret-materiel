@@ -252,5 +252,5 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-02/` du dépôt public
 - [x] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
