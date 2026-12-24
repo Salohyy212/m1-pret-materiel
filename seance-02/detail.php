@@ -83,7 +83,7 @@ include __DIR__ . '/inc/header.php';
         <?php else: ?>
             <?php foreach ($prets as $pret): ?>
                 <li class="list-group-item">
-                    <?= e($pret['emprunteur']) ?>
+                     <?= e($pret['emprunteur']) ?>
                     · <?= e($pret['date_sortie']) ?>
                     → <?= e($pret['date_retour_prevue']) ?>
 

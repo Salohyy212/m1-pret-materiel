@@ -3,10 +3,18 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
+$q = $_GET['q'] ?? '';
+$requete = $pdo->prepare(
+    "SELECT * FROM equipements
+     WHERE designation LIKE :recherche
+     ORDER BY reference"
+);
 
-$equipements = $pdo->query(
-    'SELECT * FROM equipements ORDER BY reference'
-)->fetchAll();
+$requete->execute([
+    'recherche' => '%' . $q . '%'
+]);
+
+$equipements = $requete->fetchAll();
 
 // Configuration propre à cette page
 $titrePage = 'Équipements';

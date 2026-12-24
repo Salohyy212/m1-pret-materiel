@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
-| **Date** | 22/12/2026 - 23/12/2026 |
+| **Date** | 22/12/2026 - 24/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |17h49 - 19h49 | 3 | Création du formulaire dynamique de prêt avec récupération des équipements disponibles depuis SQLite. Mise en place de la conservation des valeurs saisies, des validations côté serveur (nom, e-mail, dates et disponibilité de l'équipement), puis insertion du prêt et mise à jour de l'état de l'équipement dans une transaction PDO. Ajout de la redirection après enregistrement et réalisation des tests fonctionnels et de sécurité. | Compréhension de la conservation des valeurs après soumission, de la transaction PDO et de la vérification de la disponibilité réelle de l'équipement. | Explications progressives, correction du code et tests dans le navigateur, notamment avec la modification de l'identifiant envoyé depuis les outils de développement. |
 | 21h39 – 21h58 | 4 | Transformation de `detail.php` en page dynamique avec récupération des informations de l'équipement et de son historique depuis SQLite. Ajout de l'affichage conditionnel du bouton d'emprunt, de la gestion des identifiants invalides avec HTTP 404 et modification de la redirection après l'enregistrement d'un prêt. | Compréhension de la récupération des données associées à un équipement et de leur affichage dynamique. | Utilisation de requêtes préparées, de `fetch()` et `fetchAll()`, puis vérification de plusieurs identifiants dans le navigateur. |
 | 22h05 – 22h23 | 5 | Factorisation des éléments communs aux pages liste.php, formulaire.php et detail.php. Création de inc/header.php et inc/footer.php, puis remplacement des blocs HTML répétés par des inclusions PHP. Mise en place d'un titre et d'un lien de navigation actif adaptés à chaque page. | Compréhension du partage des variables entre les fichiers inclus et de la gestion des éléments communs. | Utilisation de include, définition des variables $titrePage et $pageActive, puis tests des trois pages et du changement de thème. |
-| | 6 | | | |
+| 05h26 – 05h56 | 6 | Ajout d'une recherche d'équipements par désignation avec le paramètre GET `q`. Réalisation d'un test d'injection SQL avec une requête construite par concaténation, puis remplacement par une requête préparée. Réalisation d'un test XSS en affichant temporairement le nom de l'emprunteur sans échappement, puis restauration de la fonction `e()`. | Compréhension des risques liés à la concaténation des valeurs utilisateur dans une requête SQL et à l'affichage de données sans échappement. | Comparaison des résultats avant et après les corrections, avec des tests dans le navigateur. |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -55,11 +55,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : Avant la factorisation, environ 73 lignes de structure HTML et de code commun étaient répétées dans les trois pages. Certaines valeurs variaient selon la page, notamment le titre et le lien actif de navigation. Elles ont été remplacées par des variables pour permettre leur personnalisation depuis chaque fichier. 'include' et 'require' permettent tous les deux d'intégrer le contenu d'un autre fichier PHP. La différence est que si le fichier est introuvable, include génère un avertissement mais le script continue, tandis que require provoque une erreur bloquante et arrête l'exécution. Le partage de variables entre fichiers est fragile parce que le fichier inclus dépend des variables définies dans la page principale.
+> Réponse : Avant la factorisation, 66 lignes de structure HTML et de code commun étaient identiques dans les trois pages. Certaines valeurs variaient selon la page, notamment le titre et le lien actif de navigation. Elles ont été remplacées par des variables pour permettre leur personnalisation depuis chaque fichier. 'include' et 'require' permettent tous les deux d'intégrer le contenu d'un autre fichier PHP. La différence est que si le fichier est introuvable, include génère un avertissement mais le script continue, tandis que require provoque une erreur bloquante et arrête l'exécution. Le partage de variables entre fichiers est fragile parce que le fichier inclus dépend des variables définies dans la page principale.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Une requête préparée protège les requêtes SQL contre les injections en séparant la structure de la requête des valeurs fournies par l'utilisateur. Cependant, elle ne protège pas l'affichage des données dans une page HTML. `htmlspecialchars()` permet d'échapper les caractères spéciaux pour empêcher le navigateur d'interpréter ces données comme du code HTML ou JavaScript. Ces deux protections sont donc complémentaires et ne sont pas interchangeables.
 
 ---
 
@@ -80,19 +80,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : `SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference`
+- **Recherche normale** (valeur saisie et résultat) : Vidéoprojecteur et un seul équipement affiché.
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`, les 4 équipements se sont affichés, la concaténation directe de la valeur saisie permet de modifier la structure de la requête SQL et de contourner le filtre de recherche.
+- **Correction appliquée** (copiez la ligne de code) : `$requete = $pdo->prepare( "SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference"); $requete->execute(['recherche' => '%' . $q . '%']); $equipements = $requete->fetchAll();`
+- **Résultat après correction** : Aucun equipement afficher.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : Une notification JavaScript intitulée « XSS » est apparue.
+- **Explication** : Sans échappement, le navigateur interprète le contenu enregistré comme du code JavaScript et l'exécute.
+- **Correction appliquée et résultat** : Restauration de `<?= e($pret['emprunteur']) ?>`. Après actualisation, le contenu est affiché comme du texte et le script n'est plus exécuté.
 
 ---
 
@@ -149,6 +149,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : Adaptation des trois pages pour utiliser les fichiers communs tout en conservant leurs fonctionnalités.
 - **Vérification effectuée** : Tests des trois pages dans le navigateur, de la navigation, du changement de thème et des fonctionnalités existantes.
 - **Apprentissage** : Compréhension de la factorisation du code et de l'utilisation de variables pour personnaliser un en-tête commun.
+
+### Échange n° 6
+
+- **Partie / niveau** : Partie 6 / Niveau 2 – Expériences de sécurité : injection SQL et faille XSS.
+- **Essai seul avant le prompt** : Mise en place de la recherche par désignation et réalisation des premiers tests avec une requête construite par concaténation.
+- **Prompt envoyé** : Demandes d'explications et d'accompagnement pour comprendre les injections SQL, corriger la recherche avec une requête préparée et réaliser un test XSS.
+- **Réponse retenue (résumé)** : Explications sur les risques de la concaténation SQL, l'utilisation de `prepare()` et `execute()`, ainsi que le rôle de `htmlspecialchars()` dans la protection de l'affichage HTML.
+- **Réponse rejetée ou modifiée, avec la raison** : Remplacement de la requête construite par concaténation par une requête préparée. Restauration de l'échappement du nom de l'emprunteur après le test XSS.
+- **Vérification effectuée** : Test de recherche normale et d'injection SQL avant et après correction. Test XSS avec une valeur enregistrée dans l'historique d'un prêt, puis actualisation de la page après restauration de l'échappement.
+- **Apprentissage** : Compréhension de la différence entre la protection des requêtes SQL et la protection des données affichées dans le navigateur.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
