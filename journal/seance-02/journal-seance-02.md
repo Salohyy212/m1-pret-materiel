@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
 | **Date** | 22/12/2026 - 24/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 5h |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21h39 – 21h58 | 4 | Transformation de `detail.php` en page dynamique avec récupération des informations de l'équipement et de son historique depuis SQLite. Ajout de l'affichage conditionnel du bouton d'emprunt, de la gestion des identifiants invalides avec HTTP 404 et modification de la redirection après l'enregistrement d'un prêt. | Compréhension de la récupération des données associées à un équipement et de leur affichage dynamique. | Utilisation de requêtes préparées, de `fetch()` et `fetchAll()`, puis vérification de plusieurs identifiants dans le navigateur. |
 | 22h05 – 22h23 | 5 | Factorisation des éléments communs aux pages liste.php, formulaire.php et detail.php. Création de inc/header.php et inc/footer.php, puis remplacement des blocs HTML répétés par des inclusions PHP. Mise en place d'un titre et d'un lien de navigation actif adaptés à chaque page. | Compréhension du partage des variables entre les fichiers inclus et de la gestion des éléments communs. | Utilisation de include, définition des variables $titrePage et $pageActive, puis tests des trois pages et du changement de thème. |
 | 05h26 – 05h56 | 6 | Ajout d'une recherche d'équipements par désignation avec le paramètre GET `q`. Réalisation d'un test d'injection SQL avec une requête construite par concaténation, puis remplacement par une requête préparée. Réalisation d'un test XSS en affichant temporairement le nom de l'emprunteur sans échappement, puis restauration de la fonction `e()`. | Compréhension des risques liés à la concaténation des valeurs utilisateur dans une requête SQL et à l'affichage de données sans échappement. | Comparaison des résultats avant et après les corrections, avec des tests dans le navigateur. |
-| | 7 | | | |
+| 7h27 - 7h57 | 7 | Ajout d'un bouton « Enregistrer le retour » dans l'historique des prêts en cours. Création de retour.php pour traiter les retours avec une requête POST, vérifier l'identifiant et l'existence du prêt, enregistrer la date de retour effective et remettre l'équipement à l'état « Disponible » dans une transaction. | Erreur liée à la variable $pdo non initialisée dans retour.php. | Appel de connecter() après l'inclusion de inc/db.php, puis tests du refus des requêtes GET et de l'enregistrement effectif d'un retour. |
 
 ### Questions posées par le TP
 
@@ -157,8 +157,19 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Prompt envoyé** : Demandes d'explications et d'accompagnement pour comprendre les injections SQL, corriger la recherche avec une requête préparée et réaliser un test XSS.
 - **Réponse retenue (résumé)** : Explications sur les risques de la concaténation SQL, l'utilisation de `prepare()` et `execute()`, ainsi que le rôle de `htmlspecialchars()` dans la protection de l'affichage HTML.
 - **Réponse rejetée ou modifiée, avec la raison** : Remplacement de la requête construite par concaténation par une requête préparée. Restauration de l'échappement du nom de l'emprunteur après le test XSS.
-- **Vérification effectuée** : Test de recherche normale et d'injection SQL avant et après correction. Test XSS avec une valeur enregistrée dans l'historique d'un prêt, puis actualisation de la page après restauration de l'échappement.
+- **Vérification effectuée** : Test de recherche normale avant correction, test d'injection SQL avant et après correction, puis test XSS avec restauration de l'échappement.
 - **Apprentissage** : Compréhension de la différence entre la protection des requêtes SQL et la protection des données affichées dans le navigateur.
+
+### Échange n° 7
+
+- **Partie / niveau** : Partie 7 / Niveau 3 – Défi A : Retour de prêt.
+- **Essai seul avant le prompt** : Ajout du formulaire de retour dans l'historique des prêts en cours.
+- **Prompt envoyé** : Demandes de vérification de mon code retour.php, traiter les retours uniquement en POST et mettre à jour le prêt et l'état de l'équipement dans une transaction.
+- **Réponse retenue (résumé)** : Explications sur la validation de l'identifiant, la vérification de l'existence du prêt, les requêtes UPDATE, les transactions PDO et la redirection après le traitement.
+- **Réponse rejetée ou modifiée, avec la raison** : Correction de l'initialisation de la connexion PDO après la découverte d'une erreur liée à la variable $pdo non définie.
+- **Vérification effectuée** : Test de l'accès direct en GET, puis enregistrement du retour du prêt de Hery pour PC-014. Vérification de la date de retour, du nouvel état de l'équipement et de la disparition du bouton.
+- **Apprentissage** : Compréhension de la mise à jour de plusieurs tables dans une transaction et du traitement d'une action de retour à partir d'un formulaire POST.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -169,16 +180,16 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Warning: Undefined variable $pdo puis Fatal error: Uncaught Error: Call to a member function prepare() on null dans retour.php, ligne 19. | La connexion à la base de données n'avait pas été initialisée dans retour.php. | Ajout de $pdo = connecter(); après require __DIR__ . '/inc/db.php';. | Vérifier que la fonction de connexion est appelée avant d'utiliser $pdo. |
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Ajout d'un formulaire POST dans l'historique des prêts en cours, création de retour.php, validation de l'identifiant du prêt, vérification de son existence et de son état, puis utilisation d'une transaction pour enregistrer la date de retour effective et remettre l'équipement à l'état « Disponible ».
+- **Résultat** (captures dans `journal/seance-02/captures/`) : Fonctionnement vérifié avec le prêt de Hery pour l'équipement PC-014. Après validation, l'équipement est passé de « Prêté » à « Disponible », avec une date de retour effective au 24/12/2026. Le bouton n'apparaît plus après le retour.
+- **Limites constatées** : Aucune limite particulière constatée lors des tests réalisés
 
 ---
 
@@ -186,59 +197,60 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET récupère des données et post envoye des ddonnées au serveur 
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Protection contre les injections SQL
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> transforme certains caractères spéciaux en entités HTML pour qu'ils soient affichés comme du texte plutôt qu'interprétés comme du code HTML ou JavaScript.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> La redirection permet surtout d'éviter qu'un rafraîchissement de la page renvoie à nouveau le formulaire POST et répète l'action, par exemple enregistrer deux fois le même prêt.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> `include` inclut un fichier. Si le fichier est introuvable, PHP produit un avertissement, mais continue généralement l'exécution. `include` c'est pour dire que quelque chose est obligatoire
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Le code HTML et PHP sont mélangés dans les mêmes fichiers, ce qui rend la lecture et la maintenance plus difficiles.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : le fonctionnement des requêtes préparées avec PDO, ou le traitement d'un formulaire POST.
+- **Une notion encore floue** : la séparation entre include et require, ou la protection contre les XSS.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+ <?= (int) $valeurs['equipement'] === (int) $eq['id'] ? 'selected' : '' ?>
+- **Part du travail assistée par l'IA** (estimation en %) : 60%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+    1.Utilisation de SELECT * : certaines requêtes récupèrent toutes les colonnes alors que seules quelques-unes sont nécessaires.
+    2.JavaScript intégré dans footer.php : le script de changement de thème pourrait être placé dans un fichier .js séparé.
+    3.Validation des dates perfectible : dans formulaire.php, je vérifie que les dates sont présentes et dans le bon ordre, mais je ne vérifie pas explicitement leur validité avec PHP.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☒ | ☐ | ☐ |
+| Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
 - [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
