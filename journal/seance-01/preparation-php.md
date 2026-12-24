@@ -1,177 +1,78 @@
-\# Préparation de la séance 2 — Installation de PHP
+# Préparation de la séance 2 : installation de PHP
 
-\## Informations générales
-
-
-| Élément | Information |
-
+| | |
 |---|---|
+| **Numéro ETU** | ETU005831 |
+| **Système** (Windows, macOS, Linux et version) | Windows 11 |
+| **Méthode d'installation** | Archive officielle PHP pour Windows (x64, Non Thread Safe) |
+| **Durée de l'installation** | 30 min |
 
-| Numéro ETU | ETU005831 |
+## Résultats des tests
 
-| Système d'exploitation | Windows 11 |
+**Test 1, `php -v` :**
 
-| Version de PHP | PHP 8.5.14 |
-
-| Architecture | x64 |
-
-| Type de build | Non Thread Safe (NTS) |
-
-| Date de réalisation | 22 décembre 2026 |
-
-
-
-\## 1. Installation de PHP
-
-
-L'installation a été réalisée à partir de l'archive officielle PHP pour Windows.
-
-
-Une première tentative avec PHP 8.6.1 (VS18 x64 NTS) a rencontré un problème de compatibilité avec la bibliothèque Visual C++ présente sur le système.
-
-
-Pour résoudre ce problème, PHP 8.5.14 (VS17 x64 NTS) a été installé dans le répertoire `C:\\php85`.
-
-
-La version a été vérifiée avec la commande :
-
+Commande exécutée :
 
 ```powershell
-
-C:\\php85\\php.exe -v
-
+C:\php85\php.exe -v
 ```
 
+Résultat obtenu : PHP 8.5.14 (CLI), architecture x64, build Non Thread Safe.
 
-Résultat : PHP 8.5.14 fonctionne correctement.
+**Test 2, extensions :**
 
-
-\## 2. Configuration de PHP
-
-
-Le fichier `php.ini-development` a été copié et renommé en `php.ini`.
-
-
-Les extensions suivantes ont été activées :
-
-
-```ini
-
-extension\_dir = "ext"
-
-
-
-extension=mbstring
-
-extension=pdo\_sqlite
-
-extension=sqlite3
-
-```
-
-
-Le chargement des extensions a été vérifié avec :
-
+Commande exécutée :
 
 ```powershell
-
-C:\\php85\\php.exe -m
-
+C:\php85\php.exe -m
 ```
 
+Extensions détectées :
+- mbstring
+- pdo_sqlite
+- sqlite3
 
-Les trois extensions nécessaires ont été détectées :
+**Test 3, `php test.php` :**
 
-\- mbstring
-
-\- pdo\_sqlite
-
-\- sqlite3
-
-
-\## 3. Vérification du fonctionnement de PHP et SQLite
-
-
-Un fichier `test.php` a été créé afin de vérifier l'exécution du code PHP et les opérations sur une base SQLite en mémoire.
-
-
-Les opérations réalisées étaient :
-
-\- Création d'une connexion SQLite avec PDO.
-
-\- Création d'une table.
-
-\- Insertion d'une donnée.
-
-\- Lecture de la donnée enregistrée.
-
-
-Commande utilisée :
-
+Commande exécutée :
 
 ```powershell
-
-C:\\php85\\php.exe test-php\\test.php
-
+C:\php85\php.exe test-php\test.php
 ```
-
 
 Résultat obtenu :
 
-
 ```text
-
 PHP 8.5.14 fonctionne
-
 SQLite OK : Aina
-
 ```
 
-Le test a été réussi.
+Le test de connexion PDO SQLite, de création de table, d'insertion et de lecture a réussi.
 
-\## 4. Vérification du serveur web intégré
+**Test 4, serveur intégré** (fonctionne : oui ou non) :
 
-Un fichier `index.php` a été créé pour tester l'affichage d'une page PHP dans un navigateur.
-
-Le serveur web intégré a été lancé avec :
-
+**Oui.** Le serveur intégré a démarré avec la commande :
 
 ```powershell
-
-C:\\php85\\php.exe -S localhost:8000 -t test-php
-
+C:\php85\php.exe -S localhost:8000 -t test-php
 ```
 
-La page a ensuite été consultée à l'adresse :
+La page `http://localhost:8000` a affiché correctement :
 
+```text
+Bonjour depuis PHP 8.5.14
+```
 
-`http://localhost:8000`
+## Difficultés rencontrées
 
+| Message d'erreur exact | Cause trouvée | Solution appliquée |
+|---|---|---|
+| `VCRUNTIME140.dll` introuvable / avertissement de compatibilité Visual C++ | Problème de compatibilité avec la première version PHP 8.6.1 (VS18 x64 NTS) | Installation de PHP 8.5.14 (VS17 x64 NTS) dans `C:\php85`. |
 
-Résultat : le navigateur affiche correctement :
+## Usage de l'IA (si utilisée)
 
-\*\*Bonjour depuis PHP 8.5.14\*\*
+**Prompt envoyé (résumé) :** demande d'aide pour diagnostiquer le problème de compatibilité de PHP avec Visual C++ et configurer PHP sous Windows.
 
-Le test du serveur web est réussi.
+**Réponse retenue :** explication du problème de compatibilité et accompagnement pour installer une version fonctionnelle de PHP, activer les extensions nécessaires et vérifier PDO SQLite.
 
-\## 5. Difficultés rencontrées
-La première installation de PHP 8.6.1 a généré un avertissement lié à une incompatibilité de version de la bibliothèque `VCRUNTIME140.dll`.
-Après vérification et mise à jour du Redistributable Visual C++, le problème persistait.
-
-Une autre version de PHP a donc été installée : PHP 8.5.14 (VS17 x64 NTS). Cette version fonctionne correctement et répond aux exigences de préparation.
-
-\## 6. Utilisation de l'intelligence artificielle
-L'intelligence artificielle a été utilisée comme outil d'accompagnement pour :
-
-&#x20;- Diagnostiquer le problème de compatibilité rencontré lors de la première installation.
-
-&#x20;- Comprendre les étapes de configuration de PHP et l'activation des extensions.
-
-&#x20;- Comprendre les commandes utilisées pour vérifier le fonctionnement de PHP et SQLite.
-
-Les commandes et les tests ont été exécutés localement afin de vérifier les résultats.
-
-\## 7. Conclusion
-L'installation et la configuration de PHP 8.5.14 sont opérationnelles.
-Les tests d'exécution en terminal, de connexion à SQLite et d'affichage dans le navigateur ont été réussis.
-L'environnement est prêt pour aborder les travaux pratiques de la séance 2.
+**Vérification effectuée :** les commandes ont été exécutées localement dans PowerShell. Les extensions, les opérations SQLite et le serveur web intégré ont été testés avec succès.
