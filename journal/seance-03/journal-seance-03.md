@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 17h50 - 18h18 | 1 | J'ai testé les quatre adresses demandées. J'ai remarqué que la méthode reste GET, mais que l'URI et le chemin changent selon l'adresse. Les paramètres après `?` sont récupérés séparément. Même une adresse inconnue renvoie 200 pour le moment. De plus, 
 J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_URI et parse_url(). J'ai ensuite compléter chemin_courant() pour récupérer le chemin sans les paramètres et enlever les / à la fin. Enfin, j'ai appliquer la configuration et déplacé la connexion PDO dans src/db.php. J'ai testé deux appels à connecter() et obtenu bool(true). | J'ai eu quelques difficultés à comprendre les chemins avec __DIR__, le rôle de parse_url() et celui de rtrim(). J'ai aussi dû comprendre comment vérifier que la connexion PDO était réutilisée. | J'ai corrigé les chemins en tenant compte du dossier courant. J'ai testé chemin_courant() sur plusieurs adresses et vérifié la connexion avec deux appels à connecter(). |
-| | 2 | | | |
+| 21h30 - 22h02 | 2 | J'ai complété les routes et le routeur, puis les six actions provisoires. J'ai aussi modifié index.php pour qu'il passe par le routeur. Enfin, j'ai testé les différentes adresses avec curl.exe | J'ai eu du mal à comprendre comment relier les fichiers. J'ai aussi eu une erreur car la fonction erreur() n'existait pas encore. | J'ai corrigé les inclusions, ajouté la fonction erreur() et refait les tests. Les routes fonctionnent maintenant, y compris les erreurs 404 et 405. |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -52,7 +52,7 @@ J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : Les trois points permettent de transmettre les valeurs du tableau comme arguments séparés à la fonction. Le code 404 signifie que la page n'existe pas, tandis que 405 signifie que l'adresse existe mais que la méthode utilisée n'est pas autorisée. On convertit les paramètres en entiers pour transmettre des identifiants
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -105,13 +105,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 / Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : J'ai essayé de compléter les routes et le routeur. Pour index.php, j'ai commencé à écrire les inclusions et l'appel du routeur, mais je n'étais pas sûr de la bonne façon de faire.
+- **Prompt envoyé** : Demande d'indices pour construire public/index.php, puis demande de correction des actions provisoires.
+- **Réponse retenue (résumé)** : Les explications sur preg_match(), intval, require, chemin_courant() et le fonctionnement du routeur. J'ai aussi utilisé les exemples pour créer les actions provisoires.
+- **Réponse rejetée ou modifiée, avec la raison** : J'ai adapté le code de index.php à l'organisation de mes fichiers.
+- **Vérification effectuée (documentation, test, relecture du code)** : J'ai vérifié la syntaxe PHP des fichiers et testé les routes avec curl.exe. J'ai obtenu les réponses attendues pour les routes GET et POST, ainsi que les codes 404 et 405.
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris comment le routeur reconnaît une adresse et appelle la bonne fonction selon la méthode HTTP utilisée.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -123,7 +123,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Fatal error: Uncaught Error: Call to undefined function erreur() dans src/router.php, ligne 24 (pour le test 404), et ligne 22 (pour le test 405). | La fonction erreur() n'était pas encore définie dans src/helpers.php. | J'ai ajouté la fonction erreur() pour définir le code HTTP, afficher le message et arrêter l'exécution. | Vérifier que les fonctions utilisées par le routeur existent bien et que le fichier qui les contient est inclus. |
 
 ---
 
