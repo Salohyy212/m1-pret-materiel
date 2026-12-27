@@ -48,6 +48,12 @@
     </nav>
 
     <main class="container py-4">
+        <?php if (isset($_SESSION['message'])): ?>
+            <div class="alert alert-success" role="alert">
+                <?= e($_SESSION['message']) ?>
+            </div>
+            <?php unset($_SESSION['message']); ?>
+        <?php endif; ?>
         <?= $contenu ?>
     </main>
 

@@ -161,7 +161,7 @@ function afficher_formulaire(bool $soumission): void
                 ]);
 
                 $pdo->commit();
-
+                $_SESSION['message'] = 'Le prêt a été enregistré avec succès.';
                 rediriger('/equipements/' . $idEquipement);
             } catch (PDOException $e) {
                 if ($pdo->inTransaction()) {
@@ -242,7 +242,7 @@ function action_retour(int $id): void
         $requete->execute(['id' => $pret['equipement_id']]);
 
         $pdo->commit();
-
+        $_SESSION['message'] = 'Le matériel a été retourné avec succès.';
         rediriger('/equipements/' . (int) $pret['equipement_id']);
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {
