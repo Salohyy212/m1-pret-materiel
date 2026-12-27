@@ -1,5 +1,5 @@
 <?php
-header('Content-Type: text/plain; charset=UTF-8');
+header('Content-Type: text/html; charset=UTF-8');
 
 require __DIR__ . '/../src/config.php';
 require __DIR__ . '/../src/db.php';

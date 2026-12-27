@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
-| **Date** | 25-12-2026 |
+| **Date** | 25/12/2026 - 27/12/2026|
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
@@ -39,8 +39,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 17h50 - 18h18 | 1 | J'ai testé les quatre adresses demandées. J'ai remarqué que la méthode reste GET, mais que l'URI et le chemin changent selon l'adresse. Les paramètres après `?` sont récupérés séparément. Même une adresse inconnue renvoie 200 pour le moment. De plus, 
 J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_URI et parse_url(). J'ai ensuite compléter chemin_courant() pour récupérer le chemin sans les paramètres et enlever les / à la fin. Enfin, j'ai appliquer la configuration et déplacé la connexion PDO dans src/db.php. J'ai testé deux appels à connecter() et obtenu bool(true). | J'ai eu quelques difficultés à comprendre les chemins avec __DIR__, le rôle de parse_url() et celui de rtrim(). J'ai aussi dû comprendre comment vérifier que la connexion PDO était réutilisée. | J'ai corrigé les chemins en tenant compte du dossier courant. J'ai testé chemin_courant() sur plusieurs adresses et vérifié la connexion avec deux appels à connecter(). |
 | 21h30 - 22h02 | 2 | J'ai complété les routes et le routeur, puis les six actions provisoires. J'ai aussi modifié index.php pour qu'il passe par le routeur. Enfin, j'ai testé les différentes adresses avec curl.exe | J'ai eu du mal à comprendre comment relier les fichiers. J'ai aussi eu une erreur car la fonction erreur() n'existait pas encore. | J'ai corrigé les inclusions, ajouté la fonction erreur() et refait les tests. Les routes fonctionnent maintenant, y compris les erreurs 404 et 405. |
-| | 3 | | | |
-| | 4 | | | |
+| 10h00 - 10h58 | 3 | Migration de l'application vers la nouvelle architecture. J'ai regroupé les fonctions communes dans `src/helpers.php`, créé les actions dans `src/actions.php` et séparé l'affichage dans les templates. J'ai également créé la mise en page commune, adapté `init.php`, déplacé le CSS dans `public/` et supprimé les anciens fichiers devenus inutiles. Enfin, j'ai vérifié la syntaxe de tous les fichiers PHP et testé les principales pages. | Organisation des responsabilités entre les actions, les fonctions communes et les templates. J'ai également rencontré un problème d'accès au fichier CSS après le passage à `public/` comme racine du serveur. | J'ai séparé le traitement de l'affichage, centralisé la mise en page dans `layout.php` et déplacé le CSS dans `public/css/`. J'ai ensuite vérifié les fichiers PHP et confirmé que le CSS était accessible avec une réponse HTTP 200.
+| 11h13- 11h23 | 4 | J'ai testé les neuf requêtes HTTP demandées avec `curl.exe` : les pages existantes, les équipements inexistants, les mauvaises méthodes HTTP et le retour d'un prêt déjà rendu. | J'ai dû vérifier l'état du prêt n°3 avant de tester le retour, car il était encore actif. | J'ai effectué le retour une première fois (302), puis refait la requête. Le deuxième essai a renvoyé 400, ce qui confirme qu'un prêt déjà rendu ne peut pas être rendu une seconde fois. |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,7 +56,7 @@ J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul fichier PHP est directement accessible depuis le navigateur : public/index.php. Il constitue le point d'entrée unique de l'application. Les éléments communs, comme l'en-tête, la navigation et le pied de page, sont maintenant écrits une seule fois dans `templates/layout.php`. Les fonctions réutilisables sont regroupées dans `src/helpers.php`, tandis que le traitement des requêtes est centralisé dans `src/actions.php`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -68,15 +68,15 @@ J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 | Oui |
+| `GET /equipements/` | 200 | Oui |
+| `GET /equipements/3?q=x` | 200 | Oui |
+| `GET /equipements/999` | 404 | Oui |
+| `GET /equipements/abc` | 404 | Oui |
+| `POST /equipements` | 405 | Oui |
+| `GET /prets/3/retour` | 405 | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 400 | Oui |
+| `GET /index.php` | 404 | Oui |
 
 ---
 
@@ -112,6 +112,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : J'ai adapté le code de index.php à l'organisation de mes fichiers.
 - **Vérification effectuée (documentation, test, relecture du code)** : J'ai vérifié la syntaxe PHP des fichiers et testé les routes avec curl.exe. J'ai obtenu les réponses attendues pour les routes GET et POST, ainsi que les codes 404 et 405.
 - **Apprentissage (une phrase, avec vos mots)** : J'ai compris comment le routeur reconnaît une adresse et appelle la bonne fonction selon la méthode HTTP utilisée.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J'ai commencé à migrer les fichiers vers la nouvelle architecture en suivant le cahier des charges. J'ai créé les fonctions communes, les actions et les templates, mais j'ai eu besoin d'aide pour vérifier leur organisation.
+- **Prompt envoyé** : Demande d'aide pour corriger et vérifier la migration de l'application vers la nouvelle architecture.
+- **Réponse retenue (résumé)** : Les explications et corrections concernant les fonctions communes, les actions, les templates, la mise en page et le déplacement des ressources publiques.
+- **Réponse rejetée ou modifiée, avec la raison** :  J'ai adapté les propositions à mon organisation de fichiers et conservé le CSS vide puisqu'il n'y avait pas de style personnalisé à récupérer.
+- **Vérification effectuée (documentation, test, relecture du code)** : J'ai vérifié la syntaxe de tous les fichiers PHP, contrôlé les références aux anciens fichiers et testé l'accès au CSS avec une réponse HTTP 200.
+- **Apprentissage (une phrase, avec vos mots)** : J'ai mieux compris comment répartir les responsabilités entre les fichiers : les actions traitent les requêtes, les helpers regroupent les fonctions communes et les templates s'occupent de l'affichage.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
