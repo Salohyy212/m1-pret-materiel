@@ -8,7 +8,7 @@
 | **Durée réelle** | 3h30 |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | deef693 |
 | **Système et version de PHP** | Windows 11 – PHP 8.5.14 |
 
 ---
@@ -214,5 +214,5 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-03/` du dépôt public
 - [x] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
+- [x] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
