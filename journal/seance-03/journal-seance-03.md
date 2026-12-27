@@ -41,7 +41,7 @@ J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_
 | 21h30 - 22h02 | 2 | J'ai complété les routes et le routeur, puis les six actions provisoires. J'ai aussi modifié index.php pour qu'il passe par le routeur. Enfin, j'ai testé les différentes adresses avec curl.exe | J'ai eu du mal à comprendre comment relier les fichiers. J'ai aussi eu une erreur car la fonction erreur() n'existait pas encore. | J'ai corrigé les inclusions, ajouté la fonction erreur() et refait les tests. Les routes fonctionnent maintenant, y compris les erreurs 404 et 405. |
 | 10h00 - 10h58 | 3 | Migration de l'application vers la nouvelle architecture. J'ai regroupé les fonctions communes dans `src/helpers.php`, créé les actions dans `src/actions.php` et séparé l'affichage dans les templates. J'ai également créé la mise en page commune, adapté `init.php`, déplacé le CSS dans `public/` et supprimé les anciens fichiers devenus inutiles. Enfin, j'ai vérifié la syntaxe de tous les fichiers PHP et testé les principales pages. | Organisation des responsabilités entre les actions, les fonctions communes et les templates. J'ai également rencontré un problème d'accès au fichier CSS après le passage à `public/` comme racine du serveur. | J'ai séparé le traitement de l'affichage, centralisé la mise en page dans `layout.php` et déplacé le CSS dans `public/css/`. J'ai ensuite vérifié les fichiers PHP et confirmé que le CSS était accessible avec une réponse HTTP 200.
 | 11h13- 11h23 | 4 | J'ai testé les neuf requêtes HTTP demandées avec `curl.exe` : les pages existantes, les équipements inexistants, les mauvaises méthodes HTTP et le retour d'un prêt déjà rendu. | J'ai dû vérifier l'état du prêt n°3 avant de tester le retour, car il était encore actif. | J'ai effectué le retour une première fois (302), puis refait la requête. Le deuxième essai a renvoyé 400, ce qui confirme qu'un prêt déjà rendu ne peut pas être rendu une seconde fois. |
-| | 5 | | | |
+| 11h38 - 12h00 | 5 | J'ai fait une copie de la base avant de la déplacer dans `public/`. J'ai ensuite vérifié si je pouvais y accéder depuis le navigateur et testé les autres fichiers avec `curl.exe`. Une fois les tests terminés, j'ai remis la base dans `data/` et corrigé le chemin dans `src/config.php`. | J'ai été surpris de constater que le fichier SQLite pouvait être téléchargé directement depuis le navigateur lorsqu'il était dans `public/`. | J'ai compris qu'il ne faut pas placer la base de données dans le dossier public. Après l'avoir remise à sa place, j'ai vérifié que l'application fonctionnait toujours avec un code HTTP 200. |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Le serveur web ne doit exposer que les fichiers nécessaires à l'application, pour empêcher les visiteurs d'accéder directement aux informations internes et sensibles.
 
 ---
 
@@ -82,10 +82,10 @@ J'ai observé les informations d'une requête HTTP avec REQUEST_METHOD, REQUEST_
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite - 200
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois
+- **Explication du risque** : si la base de données est placée dans le dossier public/, un visiteur peut la télécharger directement et consulter les données enregistrées ainsi que la structure des tables. Ce qui peut entraîner une fuite d'informations.
+- **Règle d'architecture retenue** : Seuls les fichiers destinés à être accessibles depuis le navigateur doivent se trouver dans le dossier `public/`.
 
 ---
 
