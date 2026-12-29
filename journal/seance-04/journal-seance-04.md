@@ -234,4 +234,4 @@ $request->methode(); // méthode d'instance
 - [x] Journal placé dans `journal/seance-04/` du dépôt public
 - [x] Captures dans `journal/seance-04/captures/`
 - [x] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] Tag `seance-04` créé et poussé
