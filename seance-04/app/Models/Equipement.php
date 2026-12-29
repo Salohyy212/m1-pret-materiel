@@ -14,21 +14,25 @@ class Equipement
 
     public static function tous(string $recherche = ''): array
     {
-        if($recherche !== '') {
+        if ($recherche !== '') {
             $stmt = Database::connexion()->prepare("
-                SELECT *
-                FROM equipements
+                SELECT * FROM equipements
                 WHERE designation LIKE :recherche
+                OR reference LIKE :recherche
                 ORDER BY reference
             ");
-            $stmt->execute([':recherche' => '%' . $recherche . '%']);
+
+            $stmt->execute([
+                ':recherche' => '%' . $recherche . '%'
+            ]);
         } else {
             $stmt = Database::connexion()->query("
-                SELECT *
-                FROM equipements
+                SELECT * FROM equipements
                 ORDER BY reference
             ");
-        } return $stmt->fetchAll();
+        }
+
+        return $stmt->fetchAll();
     }
     public static function disponibles(): array
     {

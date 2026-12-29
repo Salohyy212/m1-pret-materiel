@@ -35,9 +35,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 16h49–18h00 | 1 | Complétion de la classe Database et du modèle Equipement. Création des méthodes trouver(), tous(), disponibles(), estDisponible() et decompte(). | Aucune. | Non applicable |
-| 7h48 – 8h34 | 2 | Création de l'autoload, adaptation de index.php et init.php, puis test de Equipement::tous(). | Aucune. | Non Applicable |
-| | 3 | | | |
+| 16h49 - 18h00 | 1 | Complétion de la classe Database et du modèle Equipement. Création des méthodes trouver(), tous(), disponibles(), estDisponible() et decompte(). | Aucune. | Non applicable |
+| 7h48 - 8h34 | 2 | Création de l'autoload, adaptation de index.php et init.php, puis test de Equipement::tous(). | Aucune. | Non Applicable |
+| 8h50 - 10h00 | 3 | Création du routeur, du contrôleur de base, des contrôleurs et du modèle Pret. Déplacement des vues et vérification des routes et des opérations de prêt et de retour. | Mise en place de la communication entre les différentes couches MVC. | Tests des pages, des codes HTTP et du cycle de prêt et de retour. |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -54,7 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode erreur() est publique pour pouvoir être appelée depuis le routeur. Regrouper la validation dans le modèle permet de centraliser les règles métier.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -110,6 +110,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : Exécution de init.php et essai.php, vérification avec php -l, puis suppression de essai.php.
 - **Apprentissage (une phrase, avec vos mots)** : L'autoload permet à PHP de retrouver automatiquement les classes sans multiplier les require.
 
+### Échange n° 2
+
+- **Partie / niveau** : Partie 3 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J'ai essayé de mettre en place les classes du routeur, du contrôleur et du modèle Pret.
+- **Prompt envoyé** : Demande d'aide pour vérifier et corriger l'organisation MVC et le fonctionnement des différentes classes.
+- **Réponse retenue (résumé)** : Explications sur le routage, les contrôleurs, les modèles, les vues et la séparation des responsabilités.
+- **Réponse rejetée ou modifiée, avec la raison** : ajout des titres des pages dans les contrôleurs et vérification des chemins des vues.
+- **Vérification effectuée (documentation, test, relecture du code)** : Vérification syntaxique avec php -l, test des routes et vérification du prêt et du retour d'un équipement.
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris que le routeur dirige les requêtes vers les contrôleurs, qui utilisent les modèles pour accéder aux données et les vues pour afficher les pages.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
