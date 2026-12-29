@@ -38,7 +38,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16h49 - 18h00 | 1 | Complétion de la classe Database et du modèle Equipement. Création des méthodes trouver(), tous(), disponibles(), estDisponible() et decompte(). | Aucune. | Non applicable |
 | 7h48 - 8h34 | 2 | Création de l'autoload, adaptation de index.php et init.php, puis test de Equipement::tous(). | Aucune. | Non Applicable |
 | 8h50 - 10h00 | 3 | Création du routeur, du contrôleur de base, des contrôleurs et du modèle Pret. Déplacement des vues et vérification des routes et des opérations de prêt et de retour. | Mise en place de la communication entre les différentes couches MVC. | Tests des pages, des codes HTTP et du cycle de prêt et de retour. |
-| | 4 | | | |
+| 19h55 - 20h25 | 4 | Création d'un script de test utilisant une base SQLite temporaire. Vérification de 11 comportements des modèles, avec 11 réussites et 0 échec. | Gestion de la base temporaire et de sa connexion. | Adaptation de config.php, ajout de Database::fermer() et suppression de la base temporaire dans finally. |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -58,7 +58,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les vues, l'affichage HTML et la navigation entre les pages ne sont pas testés directement. Le script teste les modèles sans navigateur et ne simule pas les interactions HTTP.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -110,7 +110,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : Exécution de init.php et essai.php, vérification avec php -l, puis suppression de essai.php.
 - **Apprentissage (une phrase, avec vos mots)** : L'autoload permet à PHP de retrouver automatiquement les classes sans multiplier les require.
 
-### Échange n° 2
+### Échange n° 3
 
 - **Partie / niveau** : Partie 3 / Niveau 2
 - **Essai seul avant le prompt (durée, résultat)** : J'ai essayé de mettre en place les classes du routeur, du contrôleur et du modèle Pret.
@@ -119,6 +119,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : ajout des titres des pages dans les contrôleurs et vérification des chemins des vues.
 - **Vérification effectuée (documentation, test, relecture du code)** : Vérification syntaxique avec php -l, test des routes et vérification du prêt et du retour d'un équipement.
 - **Apprentissage (une phrase, avec vos mots)** : J'ai compris que le routeur dirige les requêtes vers les contrôleurs, qui utilisent les modèles pour accéder aux données et les vues pour afficher les pages.
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 4 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J'ai étudié les consignes et essayé de comprendre comment isoler les tests de la vraie base de données. J'ai essayé d'écrire le test modeles.php
+- **Prompt envoyé** :  Demande d'aide pour analyser mon script et corriger en cas d'erreur zvec explication. 
+- **Réponse retenue (résumé)** : Explications et mise en place d'une base SQLite temporaire, de la fonction verifier() et des tests des modèles Equipement et Pret.
+- **Réponse rejetée ou modifiée, avec la raison** : Adaptation de config.php pour permettre de définir DB_FILE avant son inclusion et ajout de Database::fermer() pour libérer la connexion.
+- **Vérification effectuée (documentation, test, relecture du code)** : Exécution de php tests/modeles.php : 11 vérifications réussies, 0 échec et code de sortie 0.
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris qu'on peut tester les modèles indépendamment du navigateur en utilisant une base temporaire pour ne pas toucher aux données réelles.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
