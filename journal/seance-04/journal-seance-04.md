@@ -4,8 +4,8 @@
 |---|---|
 | **Numéro ETU** | ETU005831  |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy  |
-| **Date** | 28/12/26  |
-| **Durée réelle** | |
+| **Date** | 28/12/26 - 29/12/26  |
+| **Durée réelle** | 4h30 |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | |
@@ -40,7 +40,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 8h50 - 10h00 | 3 | Création du routeur, du contrôleur de base, des contrôleurs et du modèle Pret. Déplacement des vues et vérification des routes et des opérations de prêt et de retour. | Mise en place de la communication entre les différentes couches MVC. | Tests des pages, des codes HTTP et du cycle de prêt et de retour. |
 | 19h55 - 20h25 | 4 | Création d'un script de test utilisant une base SQLite temporaire. Vérification de 11 comportements des modèles, avec 11 réussites et 0 échec. | Gestion de la base temporaire et de sa connexion. | Adaptation de config.php, ajout de Database::fermer() et suppression de la base temporaire dans finally. |
 | 20h35 - 20h58 | 5 | Ajout de la règle limitant la durée d'un prêt à 14 jours, ajout d'un test automatisé, audit des dépendances avec grep et vérification des routes HTTP. | Compréhension des commandes grep et adaptation du test de durée. | Utilisation de Git Bash pour l'audit et ajout d'un test avec une date de retour dépassant 14 jours. |
-| | 6 | | | |
+| 20h58 - 21h19 | 6 |Création de la classe Validateur avec les méthodes obligatoire(), email() et date(). Utilisation de cette classe dans Pret::valider(). | Aucune. | Non applicable |
 
 ### Questions posées par le TP
 
@@ -156,9 +156,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Création de App\Core\Validateur avec trois méthodes de validation : obligatoire(), email() et date() et modification de Pret::valider() pour utiliser ces méthodes.
+- **Résultat** (captures dans `journal/seance-04/captures/`) : lasse créée, intégration effectuée et 12 tests réussis sur 12. Capture du résultat des tests dans `journal/seance-04/captures/`.
 - **Limites constatées** :
 
 ---
@@ -167,60 +167,71 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> modèle c'est pour gérer la logique métier et les données ; vue c'est pour l'affichage en HTML pour les utilisateurs et contrôleur lui reçoit les requetes http, appelle les modèles nécessaire et choisit la vue à afficher.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> La vue ne doit pas accéder directement à la base de données et le modèles ne doit pas dépendre du contrôleur ou de la vue.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> L'autoload permet à PHP de charger automatiquement une classe lorsqu'elle est utilisée, sans devoir écrire un require pour chaque fichier. Le namespace permet de retrouver le chemin correspondant à la classe.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> pour avoir un test automatisé
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode statique appartient à la classe et peut être appelée sans créer d'objet. Une méthode d'instance nécessite de créer un objet avec new. 
+Equipement::tous(); // statique
+
+$request = new Request();
+$request->methode(); // méthode d'instance
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+>  Il ne possède pas automatiquement tous les outils d'un framework moderne, comme un système complet de sécurité, de validation et d'injection de dépendances; Il faut développer soi-même beaucoup de fonctionnalités qu'un framework fournit déjà.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le rôle du modèle dans la gestion des données et des règles métier.
+- **Une notion encore floue** : La gestion des dépendances entre les différentes couches MVC.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+        catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            throw $e;
+        }
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. Le système de routage.
+  2. Le chargement automatique des classes.
+  3. Le contrôleur de base et ses méthodes communes.
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☒ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☒ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé

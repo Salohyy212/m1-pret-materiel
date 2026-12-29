@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Core\Database;
 use PDO;
 use RuntimeException;
+use App\Core\Validateur;
 
 class Pret
 {
@@ -25,41 +26,35 @@ class Pret
     {
         $erreurs = [];
 
-        if ($valeurs['emprunteur'] === '') {
+        if (!Validateur::obligatoire($valeurs['emprunteur'])) {
             $erreurs[] = 'Le nom de l’emprunteur est obligatoire.';
         }
 
-        if (!filter_var($valeurs['email'], FILTER_VALIDATE_EMAIL)) {
+        if (!Validateur::email($valeurs['email'])) {
             $erreurs[] = 'Adresse e-mail invalide.';
         }
 
-        if ($valeurs['date_sortie'] === '' || $valeurs['date_retour'] === '') {
+        if (
+            !Validateur::obligatoire($valeurs['date_sortie'])
+            || !Validateur::obligatoire($valeurs['date_retour'])
+        ) {
             $erreurs[] = 'Les deux dates sont obligatoires.';
+        } elseif (
+            !Validateur::date($valeurs['date_sortie'])
+            || !Validateur::date($valeurs['date_retour'])
+        ) {
+            $erreurs[] = 'Format de date invalide.';
         } else {
-            $dateSortie = \DateTimeImmutable::createFromFormat(
-                '!Y-m-d',
-                $valeurs['date_sortie']
-            );
+            $dateSortie = new \DateTimeImmutable($valeurs['date_sortie']);
+            $dateRetour = new \DateTimeImmutable($valeurs['date_retour']);
 
-            $dateRetour = \DateTimeImmutable::createFromFormat(
-                '!Y-m-d',
-                $valeurs['date_retour']
-            );
-
-            if (
-                $dateSortie === false
-                || $dateRetour === false
-                || $dateSortie->format('Y-m-d') !== $valeurs['date_sortie']
-                || $dateRetour->format('Y-m-d') !== $valeurs['date_retour']
-            ) {
-                $erreurs[] = 'Format de date invalide.';
-            } elseif ($dateRetour < $dateSortie) {
+            if ($dateRetour < $dateSortie) {
                 $erreurs[] = 'La date de retour doit être postérieure à la date de sortie.';
             } elseif ($dateSortie->diff($dateRetour)->days > 14) {
                 $erreurs[] = 'La durée du prêt ne peut pas dépasser 14 jours.';
             }
         }
-
+        
         $idEquipement = filter_var(
             $valeurs['equipement'],
             FILTER_VALIDATE_INT
