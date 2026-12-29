@@ -35,8 +35,29 @@ class Pret
 
         if ($valeurs['date_sortie'] === '' || $valeurs['date_retour'] === '') {
             $erreurs[] = 'Les deux dates sont obligatoires.';
-        } elseif ($valeurs['date_retour'] < $valeurs['date_sortie']) {
-            $erreurs[] = 'La date de retour doit être postérieure à la date de sortie.';
+        } else {
+            $dateSortie = \DateTimeImmutable::createFromFormat(
+                '!Y-m-d',
+                $valeurs['date_sortie']
+            );
+
+            $dateRetour = \DateTimeImmutable::createFromFormat(
+                '!Y-m-d',
+                $valeurs['date_retour']
+            );
+
+            if (
+                $dateSortie === false
+                || $dateRetour === false
+                || $dateSortie->format('Y-m-d') !== $valeurs['date_sortie']
+                || $dateRetour->format('Y-m-d') !== $valeurs['date_retour']
+            ) {
+                $erreurs[] = 'Format de date invalide.';
+            } elseif ($dateRetour < $dateSortie) {
+                $erreurs[] = 'La date de retour doit être postérieure à la date de sortie.';
+            } elseif ($dateSortie->diff($dateRetour)->days > 14) {
+                $erreurs[] = 'La durée du prêt ne peut pas dépasser 14 jours.';
+            }
         }
 
         $idEquipement = filter_var(

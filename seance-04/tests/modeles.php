@@ -97,6 +97,14 @@ try {
         'Refus d’un e-mail invalide'
     );
 
+    $longueDuree = $valeurs;
+    $longueDuree['date_retour'] = '2027-01-13';
+
+    verifier(
+        Pret::valider($longueDuree) !== [],
+        'Refus d’un prêt dépassant 14 jours'
+    );
+
     $dejaPrete = $valeurs;
     $dejaPrete['equipement'] = '2';
 
