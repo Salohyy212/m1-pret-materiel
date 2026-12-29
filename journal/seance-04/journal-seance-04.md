@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 16h49–18h00 | 1 | Complétion de la classe Database et du modèle Equipement. Création des méthodes trouver(), tous(), disponibles(), estDisponible() et decompte(). | Aucune. | Non applicable |
-| | 2 | | | |
+| 7h48 – 8h34 | 2 | Création de l'autoload, adaptation de index.php et init.php, puis test de Equipement::tous(). | Aucune. | Non Applicable |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle le chargeur lorsqu'une classe non encore chargée est utilisée. Si le fichier correspondant est introuvable, la classe ne peut pas être chargée et PHP déclenche une erreur.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -92,7 +92,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 1 / Niveau 1
 - **Essai seul avant le prompt (durée, résultat)** : J'ai essayé de compléter moi-même les méthodes Database et Equipement.
 - **Prompt envoyé** : Demande de vérification de mes implémentations des méthodes du modèle Equipement.
 - **Réponse retenue (résumé)** : Explications sur les méthodes statiques, les requêtes PDO, les requêtes préparées, fetch(), fetchAll() et les propriétés statiques.
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 / Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : J'ai essayé de compléter l'autoload et index.php, mais j'avais des difficultés à comprendre leur fonctionnement.
+- **Prompt envoyé** : Aide à la création de essai.php et vérification de l'autoload.
+- **Réponse retenue (résumé)** : Explications sur l'autoload, les namespaces et la connexion PDO.
+- **Réponse rejetée ou modifiée, avec la raison** : Modification : Adaptation de init.php aux nouveaux chemins.
+- **Vérification effectuée (documentation, test, relecture du code)** : Exécution de init.php et essai.php, vérification avec php -l, puis suppression de essai.php.
+- **Apprentissage (une phrase, avec vos mots)** : L'autoload permet à PHP de retrouver automatiquement les classes sans multiplier les require.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
