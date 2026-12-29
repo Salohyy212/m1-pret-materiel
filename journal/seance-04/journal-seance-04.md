@@ -39,7 +39,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 7h48 - 8h34 | 2 | Création de l'autoload, adaptation de index.php et init.php, puis test de Equipement::tous(). | Aucune. | Non Applicable |
 | 8h50 - 10h00 | 3 | Création du routeur, du contrôleur de base, des contrôleurs et du modèle Pret. Déplacement des vues et vérification des routes et des opérations de prêt et de retour. | Mise en place de la communication entre les différentes couches MVC. | Tests des pages, des codes HTTP et du cycle de prêt et de retour. |
 | 19h55 - 20h25 | 4 | Création d'un script de test utilisant une base SQLite temporaire. Vérification de 11 comportements des modèles, avec 11 réussites et 0 échec. | Gestion de la base temporaire et de sa connexion. | Adaptation de config.php, ajout de Database::fermer() et suppression de la base temporaire dans finally. |
-| | 5 | | | |
+| 20h35 - 20h58 | 5 | Ajout de la règle limitant la durée d'un prêt à 14 jours, ajout d'un test automatisé, audit des dépendances avec grep et vérification des routes HTTP. | Compréhension des commandes grep et adaptation du test de durée. | Utilisation de Git Bash pour l'audit et ajout d'un test avec une date de retour dépassant 14 jours. |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -62,7 +62,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : La règle des 14 jours a demandé de modifier deux fichiers : app/Models/Pret.php, pour ajouter la règle de validation, et tests/modeles.php, pour vérifier automatiquement son fonctionnement. Par rapport à la séance 2, la modification est plus simple grâce à la centralisation de la logique métier dans le modèle. Il n'est plus nécessaire de disperser la règle dans plusieurs pages.
 
 ---
 
@@ -70,19 +70,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 12 réussies sur 12 | oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucun résultat | oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Aucun résultat | oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucun résultat | oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | oui | oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : Un prêt ne peut pas dépasser 14 jours et modification de `app/Models/Pret.php` et `tests/modeles.php`.
+- **Même modification dans la séance 2 : fichiers concernés** : Dans l'organisation précédente, la validation et le traitement étaient davantage répartis entre les pages, notamment `formulaire.php` et `actions.php`.
+- **Conclusion sur la séparation des responsabilités** : c'est plus simple grâce a la centralisation des logiques métiers.
 
 ---
 
@@ -129,6 +129,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : Adaptation de config.php pour permettre de définir DB_FILE avant son inclusion et ajout de Database::fermer() pour libérer la connexion.
 - **Vérification effectuée (documentation, test, relecture du code)** : Exécution de php tests/modeles.php : 11 vérifications réussies, 0 échec et code de sortie 0.
 - **Apprentissage (une phrase, avec vos mots)** : J'ai compris qu'on peut tester les modèles indépendamment du navigateur en utilisant une base temporaire pour ne pas toucher aux données réelles.
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 5 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J'ai essayé d'ajouter la règle des 14 jours dans le modèle Pret et de comprendre comment vérifier les dépendances entre les différentes couches.
+- **Prompt envoyé** : Demande d'aide pour vérifier la règle des 14 jours, les tests et l'audit MVC avec grep sous Windows.
+- **Réponse retenue (résumé)** : Explications sur la validation des dates, les tests automatisés et les commandes grep pour contrôler la séparation des responsabilités.
+- **Réponse rejetée ou modifiée, avec la raison** : Utilisation de Git Bash plutôt que PowerShell pour exécuter les commandes grep exactes du TP.
+- **Vérification effectuée (documentation, test, relecture du code)** : Exécution de 12 tests automatisés, tous réussis. Exécution des trois commandes grep sans résultat. Vérification des routes HTTP : 200, 404 et 405.
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris qu'une règle métier centralisée dans le modèle peut être testée automatiquement et que grep permet de vérifier certaines séparations de responsabilités dans le code.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
