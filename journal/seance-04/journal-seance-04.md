@@ -8,7 +8,7 @@
 | **Durée réelle** | 4h30 |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 47bdacc |
 | **Système et version de PHP** | Windows 11 – PHP 8.5.14 |
 
 ---
