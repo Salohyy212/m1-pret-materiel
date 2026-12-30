@@ -1,0 +1,12 @@
+{
+    "name": "etu/pret-materiel",
+    "authors": [
+        {
+            "name": "Salohyy212",
+            "email": "zerambaysalohy@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "*"
+    }
+}
