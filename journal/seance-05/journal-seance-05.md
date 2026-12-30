@@ -9,7 +9,7 @@
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
 | **Dernier commit** | |
-| **Système et version de Composer et PHP** | Windows 11 – PHP 8.5.14 |
+| **Système et version de Composer et PHP** | Windows 11 - PHP 8.5.14 - Composer 2.11.4  |
 
 ---
 
@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 07h59 – 8h09 | 1 | Configuration de l'autoload PSR-4, remplacement des anciens chargements manuels et suppression de l'ancien autoloader. | Erreur de syntaxe JSON lors de la configuration de composer.json : virgule manquante. | Correction de la structure JSON, génération de l'autoloader avec composer dump-autoload et vérification avec les tests des modèles. |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -47,7 +47,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : `composer.lock` contient les versions exactes des dépendances installées, on le versionne pour que tous les développeurs et environnements utilisent les mêmes versions. `composer install` installe les versions indiquées dans le fichier lock, tandis que `composer update` recherche et installe les versions les plus récentes autorisées par les contraintes de `composer.json`, puis met à jour le fichier lock.
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
@@ -120,7 +120,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Expected comma | Virgule manquante dans composer.json. | Ajout de la virgule au bon endroit. | Vérifier la syntaxe JSON et les séparateurs entre propriétés. |
 
 ---
 

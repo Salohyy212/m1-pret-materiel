@@ -12,7 +12,7 @@ define(
 );
 
 require dirname(__DIR__) . '/config/config.php';
-require RACINE . '/app/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 $total = 0;
 $echecs = 0;
