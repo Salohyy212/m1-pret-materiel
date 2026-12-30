@@ -36,8 +36,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 07h59 – 8h09 | 1 | Configuration de l'autoload PSR-4, remplacement des anciens chargements manuels et suppression de l'ancien autoloader. | Erreur de syntaxe JSON lors de la configuration de composer.json : virgule manquante. | Correction de la structure JSON, génération de l'autoloader avec composer dump-autoload et vérification avec les tests des modèles. |
-| | 2 | | | |
+| 7h59 – 8h09 | 1 | Configuration de l'autoload PSR-4, remplacement des anciens chargements manuels et suppression de l'ancien autoloader. | Erreur de syntaxe JSON lors de la configuration de composer.json : virgule manquante. | Correction de la structure JSON, génération de l'autoloader avec composer dump-autoload et vérification avec les tests des modèles. |
+| 8h40 - 9h43  | 2 | Configuration des premières routes Flight (/, /equipements, /equipements/@id). Transformation des contrôleurs en classes simples, sans héritage du contrôleur de base. Suppression des anciennes classes Router, Request et Controller. Adaptation de l'affichage des vues avec Flight. | Erreur lors de l'utilisation de Flight::run(), puis erreur HTTP 500 avec le paramètre typé int $id. | Remplacement de Flight::run() par Flight::start(). Utilisation de $id sans typage et validation de l'identifiant avec filter_var(). Suppression des anciennes classes après vérification des références. |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -51,7 +51,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : Flight crée et appelle le contrôleur à partir de la classe et de la méthode indiquées dans la déclaration de route. Lorsque j'ai déclaré public function detail(int $id), la requête GET /equipements/2 a renvoyé une erreur HTTP 500 Internal Server Error. Le serveur PHP n'a pas affiché de message détaillé.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -67,10 +67,10 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
+| `GET /` | 200 | oui |
+| `GET /equipements/2` | 200 | oui |
+| `GET /equipements/abc` | 404 | oui |
+| `GET /equipements/999` | 404 | oui |
 | `POST /prets/nouveau` avec des données invalides | | |
 | `POST /prets/nouveau` avec des données valides (code de redirection) | | |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | | |
@@ -92,13 +92,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 – Niveau 1.
+- **Essai seul avant le prompt (durée, résultat)** : Configuration des routes et transformation des contrôleurs. Difficultés avec le démarrage de Flight et les paramètres.
+- **Prompt envoyé** : Demande d'aide pour terminer la migration vers Flight et corriger les erreurs.
+- **Réponse retenue (résumé)** : Utilisation de Flight::start(), adaptation des contrôleurs et suppression des anciennes classes.
+- **Réponse rejetée ou modifiée, avec la raison** : Retrait du type int $id après une erreur HTTP 500.
+- **Vérification effectuée (documentation, test, relecture du code)** : Tests des quatre routes et des 12 tests des modèles.
+- **Apprentissage (une phrase, avec vos mots)** : Flight gère le routage et l'appel des contrôleurs, mais je dois adapter mes classes et vérifier les paramètres.
 
 ### Échange n° 2
 
@@ -121,7 +121,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | Expected comma | Virgule manquante dans composer.json. | Ajout de la virgule au bon endroit. | Vérifier la syntaxe JSON et les séparateurs entre propriétés. |
-
+| 500 Internal Server Error | L'appel de la méthode avec un paramètre typé int $id provoque une erreur dans cette configuration. Le détail interne n'a pas été affiché. | Retrait du type int et validation de $id avec filter_var(). | Vérifier le type des paramètres transmis par le framework et tester les routes. |
+| Flight::run() : run must be a mapped method | Utilisation d'une méthode incorrecte pour démarrer Flight. | Remplacement par Flight::start(). | Vérifier le nom des méthodes de démarrage dans l'API du framework. |
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)

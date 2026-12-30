@@ -25,3 +25,23 @@ function chemin_courant(): string
 
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
+function afficher_vue(
+    string $nom,
+    array $donnees = [],
+    string $titre = ''
+): void {
+    $pageActive = str_starts_with(chemin_courant(), '/equipements')
+        ? 'liste'
+        : '';
+
+    Flight::render($nom, $donnees + [
+        'titre' => $titre,
+        'pageActive' => $pageActive
+    ], 'contenu');
+
+    Flight::render('layout', [
+        'titre' => $titre,
+        'pageActive' => $pageActive,
+        'contenu' => Flight::view()->get('contenu')
+    ]);
+}

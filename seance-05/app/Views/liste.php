@@ -9,7 +9,7 @@
     <div class="input-group">
         <input type="search" name="q" class="form-control"
                placeholder="Rechercher un équipement..."
-               value="<?= e($q) ?>">
+               value="<?= e($recherche) ?>"
         <button type="submit" class="btn btn-outline-primary">
             Rechercher
         </button>
