@@ -39,7 +39,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 7h59 – 8h09 | 1 | Configuration de l'autoload PSR-4, remplacement des anciens chargements manuels et suppression de l'ancien autoloader. | Erreur de syntaxe JSON lors de la configuration de composer.json : virgule manquante. | Correction de la structure JSON, génération de l'autoloader avec composer dump-autoload et vérification avec les tests des modèles. |
 | 8h40 - 9h43  | 2 | Configuration des premières routes Flight (/, /equipements, /equipements/@id). Transformation des contrôleurs en classes simples, sans héritage du contrôleur de base. Suppression des anciennes classes Router, Request et Controller. Adaptation de l'affichage des vues avec Flight. | Erreur lors de l'utilisation de Flight::run(), puis erreur HTTP 500 avec le paramètre typé int $id. | Remplacement de Flight::run() par Flight::start(). Utilisation de $id sans typage et validation de l'identifiant avec filter_var(). Suppression des anciennes classes après vérification des références. |
 | 13h40 - 15h | 3 | Migration des six routes vers Flight, adaptation des contrôleurs et des vues, ajout des fonctions afficher() et erreur(), puis tests des routes et des prêts. | Difficultés avec l'affichage des erreurs et le fonctionnement de Flight::stop(). | Affichage des erreurs directement dans les contrôleurs avec return, puis vérification des routes, des redirections et des données enregistrées. |
-| | 4 | | | |
+|15h30 - 16h18 | 4 | Comparaison de l'architecture de la séance 4 avec celle de la séance 5, identification des fonctionnalités prises en charge par Flight et estimation du code remplacé. | Aucune. | Non Applicable |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,6 +56,18 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
 > Réponse :
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | Lecture de la requête HTTP avec Request | Flight::request() | 8 |
+| Correspondance des routes | Routeur écrit à la main | Flight::route() | 18 |
+| Paramètres d'URL | Extraction et transmission par le routeur | Paramètre @id dans la route | 5 |
+| Lecture de GET et POST | Lecture via la classe Request | Flight::request()->query et data | 8 |
+| Rendu des vues | Méthode vue() du contrôleur de base | Flight::render() | 20 |
+| Réponses 404 et 405 | Gestion dans le routeur et le contrôleur | Gestion par Flight et Flight::map('notFound', ...) | 10 |
+| Redirection | Méthode de redirection | Flight::redirect() | 5 |
+| Chargement des classes | Autoloader écrit à la main, puis Composer | Autoload PSR-4 de Composer | 11 |
+
+Conclusion : Flight prend en charge les tâches techniques comme le routage, la lecture des requêtes, les réponses HTTP, les redirections et le rendu des vues. En revanche, je dois toujours gérer les modèles, la validation des données, les gabarits et les règles de gestion propres à mon application.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
