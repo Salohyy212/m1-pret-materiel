@@ -40,7 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 8h40 - 9h43  | 2 | Configuration des premières routes Flight (/, /equipements, /equipements/@id). Transformation des contrôleurs en classes simples, sans héritage du contrôleur de base. Suppression des anciennes classes Router, Request et Controller. Adaptation de l'affichage des vues avec Flight. | Erreur lors de l'utilisation de Flight::run(), puis erreur HTTP 500 avec le paramètre typé int $id. | Remplacement de Flight::run() par Flight::start(). Utilisation de $id sans typage et validation de l'identifiant avec filter_var(). Suppression des anciennes classes après vérification des références. |
 | 13h40 - 15h | 3 | Migration des six routes vers Flight, adaptation des contrôleurs et des vues, ajout des fonctions afficher() et erreur(), puis tests des routes et des prêts. | Difficultés avec l'affichage des erreurs et le fonctionnement de Flight::stop(). | Affichage des erreurs directement dans les contrôleurs avec return, puis vérification des routes, des redirections et des données enregistrées. |
 |15h30 - 16h18 | 4 | Comparaison de l'architecture de la séance 4 avec celle de la séance 5, identification des fonctionnalités prises en charge par Flight et estimation du code remplacé. | Aucune. | Non Applicable |
-| | 5 | | | |
+| 21h - 21h30 | 5 | Lecture du code source de Flight, analyse des expressions régulières, vérification du statut HTTP 405 et du code de redirection par défaut. | Aucune. | Non applicable. |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -71,7 +71,7 @@ Conclusion : Flight prend en charge les tâches techniques comme le routage, la 
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Flight automatise la gestion des routes et des erreurs HTTP, contrairement à notre routeur développé manuellement en séance 4. La lecture du code source permet de comprendre précisément le fonctionnement interne de Flight, au-delà de ce que présente la documentation.
 
 ---
 
@@ -92,9 +92,9 @@ Conclusion : Flight prend en charge les tâches techniques comme le routage, la 
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : vendor/flightphp/core/flight/net/Route.php, ligne 156.
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405(method not allowed), décidé dans `Engine.php`, lignes 914 à 918.
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303, séance 4 : 302.
 
 ---
 
