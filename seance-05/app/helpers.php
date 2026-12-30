@@ -21,11 +21,11 @@ function url(string $chemin): string
 
 function chemin_courant(): string
 {
-    $chemin = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $chemin = Flight::request()->url ?: '/';
 
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
-function afficher_vue(
+function afficher(
     string $nom,
     array $donnees = [],
     string $titre = ''
@@ -44,4 +44,14 @@ function afficher_vue(
         'pageActive' => $pageActive,
         'contenu' => Flight::view()->get('contenu')
     ]);
+}
+function erreur(int $code, string $message): void
+{
+    Flight::response()->status($code);
+
+    afficher('erreur', [
+        'message' => $message
+    ], 'Erreur ' . $code);
+
+    Flight::stop();
 }

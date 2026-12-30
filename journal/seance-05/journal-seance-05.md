@@ -38,7 +38,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 7h59 – 8h09 | 1 | Configuration de l'autoload PSR-4, remplacement des anciens chargements manuels et suppression de l'ancien autoloader. | Erreur de syntaxe JSON lors de la configuration de composer.json : virgule manquante. | Correction de la structure JSON, génération de l'autoloader avec composer dump-autoload et vérification avec les tests des modèles. |
 | 8h40 - 9h43  | 2 | Configuration des premières routes Flight (/, /equipements, /equipements/@id). Transformation des contrôleurs en classes simples, sans héritage du contrôleur de base. Suppression des anciennes classes Router, Request et Controller. Adaptation de l'affichage des vues avec Flight. | Erreur lors de l'utilisation de Flight::run(), puis erreur HTTP 500 avec le paramètre typé int $id. | Remplacement de Flight::run() par Flight::start(). Utilisation de $id sans typage et validation de l'identifiant avec filter_var(). Suppression des anciennes classes après vérification des références. |
-| | 3 | | | |
+| 13h40 - 15h | 3 | Migration des six routes vers Flight, adaptation des contrôleurs et des vues, ajout des fonctions afficher() et erreur(), puis tests des routes et des prêts. | Difficultés avec l'affichage des erreurs et le fonctionnement de Flight::stop(). | Affichage des erreurs directement dans les contrôleurs avec return, puis vérification des routes, des redirections et des données enregistrées. |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -71,10 +71,10 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `GET /equipements/2` | 200 | oui |
 | `GET /equipements/abc` | 404 | oui |
 | `GET /equipements/999` | 404 | oui |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `POST /prets/nouveau` avec des données invalides | 200, formulaire réaffiché avec les erreurs de validation | oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers /equipements/3 | oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405 | oui |
+| `php tests/modeles.php` | 12 tests réussis, 0 échec | oui |
 
 ---
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 – Niveau 2.
+- **Essai seul avant le prompt (durée, résultat)** :  Migration des contrôleurs et des routes. Plusieurs routes fonctionnaient, mais j'avais encore des difficultés avec les erreurs et les redirections.
+- **Prompt envoyé** : Demande d'explications sur le fonctionnement de Flight, les erreurs rencontrées et les étapes de migration.
+- **Réponse retenue (résumé)** : Explications sur Flight::request(), les fonctions afficher() et erreur(), ainsi que les redirections.
+- **Réponse rejetée ou modifiée, avec la raison** : Modification de la gestion des erreurs après avoir constaté que Flight::stop() pouvait produire une réponse vide.
+- **Vérification effectuée (documentation, test, relecture du code)** : Tests des routes, des erreurs HTTP, des redirections et des prêts. Les 12 tests des modèles ont réussi.
+- **Apprentissage (une phrase, avec vos mots)** :  J'ai compris comment Flight gère les requêtes et les routes, mais je dois toujours vérifier les réponses et gérer correctement les erreurs.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

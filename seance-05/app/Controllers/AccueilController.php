@@ -8,6 +8,6 @@ class AccueilController
 {
     public function index(): void
     {
-        afficher_vue('accueil', [], 'Accueil');
+        afficher('accueil', [], 'Accueil');
     }
 }

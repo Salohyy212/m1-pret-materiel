@@ -20,7 +20,7 @@ class PretController
             'remarques' => ''
         ];
 
-        afficher_vue('formulaire', [
+        afficher('formulaire', [
             'valeurs' => $valeurs,
             'erreurs' => [],
             'equipements' => Equipement::disponibles()
@@ -53,15 +53,17 @@ class PretController
 
                 Flight::redirect(url('/equipements/' . $idEquipement));
                 return;
+
             } catch (RuntimeException $e) {
                 $erreurs[] = $e->getMessage();
+
             } catch (\Throwable $e) {
                 $erreurs[] =
                     "Une erreur est survenue lors de l'enregistrement du prêt.";
             }
         }
 
-        afficher_vue('formulaire', [
+        afficher('formulaire', [
             'valeurs' => $valeurs,
             'erreurs' => $erreurs,
             'equipements' => Equipement::disponibles()
@@ -70,14 +72,19 @@ class PretController
 
     public function retour($id): void
     {
+        $id = filter_var($id, FILTER_VALIDATE_INT);
+
+        if ($id === false || $id <= 0) {
+            Flight::response()->status(404);
+
+            afficher('erreur', [
+                'message' => 'Identifiant de prêt invalide.'
+            ], 'Erreur 404');
+
+            return;
+        }
+
         try {
-            $id = filter_var($id, FILTER_VALIDATE_INT);
-
-            if ($id === false || $id <= 0) {
-                Flight::halt(404, 'Identifiant de prêt invalide.');
-                return;
-            }
-
             $idEquipement = Pret::rendre($id);
 
             if (session_status() === PHP_SESSION_ACTIVE) {
@@ -86,13 +93,25 @@ class PretController
             }
 
             Flight::redirect(url('/equipements/' . $idEquipement));
+            return;
+
         } catch (RuntimeException $e) {
-            Flight::halt(400, $e->getMessage());
+            Flight::response()->status(400);
+
+            afficher('erreur', [
+                'message' => $e->getMessage()
+            ], 'Erreur 400');
+
+            return;
+
         } catch (\Throwable $e) {
-            Flight::halt(
-                500,
-                'Une erreur est survenue lors du retour du matériel.'
-            );
+            Flight::response()->status(500);
+
+            afficher('erreur', [
+                'message' => 'Une erreur est survenue lors du retour du matériel.'
+            ], 'Erreur 500');
+
+            return;
         }
     }
 }

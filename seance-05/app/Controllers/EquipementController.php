@@ -13,7 +13,7 @@ class EquipementController
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous($recherche);
 
-        afficher_vue('liste', [
+        afficher('liste', [
             'equipements' => $equipements,
             'recherche' => $recherche
         ], 'Équipements');
@@ -24,20 +24,29 @@ class EquipementController
         $id = filter_var($id, FILTER_VALIDATE_INT);
 
         if ($id === false || $id <= 0) {
-            Flight::halt(404, 'Identifiant invalide.');
-            return;
-        }
+        Flight::response()->status(404);
 
+        afficher('erreur', [
+            'message' => 'Identifiant invalide.'
+        ], 'Erreur 404');
+
+        return;
+        }
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {
-            Flight::halt(404, 'Équipement introuvable.');
+            Flight::response()->status(404);
+
+            afficher('erreur', [
+                'message' => 'Équipement introuvable.'
+            ], 'Erreur 404');
+
             return;
         }
 
         $prets = Pret::deEquipement($id);
 
-        afficher_vue('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets' => $prets
         ], 'Détail de l’équipement');
