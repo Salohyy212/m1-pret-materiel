@@ -8,7 +8,7 @@
 | **Durée réelle** | 4h30 |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | c3ab1b4 |
 | **Système et version de Composer et PHP** | Windows 11 - PHP 8.5.14 - Composer 2.11.4  |
 
 ---
@@ -210,5 +210,5 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-05/` du dépôt public
 - [x] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
+- [x] Sources placées dans `seance-05/`, commits poussés
 - [ ] Tag `seance-05` créé et poussé
