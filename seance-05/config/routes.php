@@ -12,3 +12,5 @@ Flight::route('POST /prets/@id:\d+/retour', [PretController::class, 'retour']);
 Flight::map('notFound', function () {
     erreur(404, 'Page introuvable.');
 });
+Flight::route('GET /api/equipements', [EquipementController::class, 'apiListe']);
+Flight::route('GET /api/equipements/@id:[0-9]+', [EquipementController::class, 'apiDetail']);

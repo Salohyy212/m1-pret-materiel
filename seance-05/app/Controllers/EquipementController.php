@@ -51,4 +51,33 @@ class EquipementController
             'prets' => $prets
         ], 'Détail de l’équipement');
     }
+    public function apiListe(): void
+    {
+        Flight::json(Equipement::tous());
+    }
+
+    public function apiDetail($id): void
+    {
+        $id = filter_var($id, FILTER_VALIDATE_INT);
+
+        if ($id === false || $id <= 0) {
+            Flight::json([
+                'message' => 'Identifiant invalide.'
+            ], 404);
+
+            return;
+        }
+
+        $equipement = Equipement::trouver($id);
+
+        if ($equipement === false) {
+            Flight::json([
+                'message' => 'Équipement introuvable.'
+            ], 404);
+
+            return;
+        }
+
+        Flight::json($equipement);
+    }
 }
