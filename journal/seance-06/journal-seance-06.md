@@ -65,7 +65,7 @@ For more examples and ideas, visit:
 |---|---|---|---|---|
 | 21h30 - 21h58 | 1 | Exécution des commandes | Aucune | Non applicable |
 | 22h03 - 22h33 | 2 | Création des fichiers Docker, construction de l'image et test de l'application. | Aucune. | Non applicable. |
-| | 3 | | | |
+| 22h43 - 22h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -202,7 +202,7 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : Les variables d'environnement permettent de modifier la configuration sans changer le code. docker compose down supprime les conteneurs et le réseau, mais conserve les volumes. Avec -v, les volumes sont également supprimés.
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -218,13 +218,13 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | Application accessible et fonctionnelle. | Oui |
+| Logs du premier démarrage : création de la base | « Première exécution : création de la base », puis « Base créée : 4 équipements ». | Oui |
+| Logs d'un second démarrage : pas de recréation | Le message de création de la base n'est pas réapparu. | Oui |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | Le prêt créé est toujours présent après redémarrage. | Oui |
+| `docker compose down -v` puis `docker compose up` : état de la base | Le volume a été supprimé puis recréé. Une nouvelle base a été initialisée avec 4 équipements. | Oui |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | À tester. | — |
+| `php tests/modeles.php` sur la machine hôte | 12 tests réussis, 0 échec. | Oui |
 
 ---
 
@@ -241,15 +241,15 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
+### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 – Niveau 2.
+- **Essai seul avant le prompt (durée, résultat)** : Tentative de configuration de Docker Compose, avec quelques difficultés.
+- **Prompt envoyé** : exemple de  configuration Docker Compose
+- **Réponse retenue (résumé)** : Configuration de `DB_FILE`, création du volume nommé et vérification de la persistance des prêts.
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : `docker compose config`, tests PHP et redémarrage de l'application avec et sans volume.
+- **Apprentissage (une phrase, avec vos mots)** : Un volume permet de conserver les données même lorsque le conteneur est supprimé.
 
 ### Échange n° 2
 
