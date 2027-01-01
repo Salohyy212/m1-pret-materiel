@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
-| **Date** | 01/01/2026  |
+| **Date** | 01/01/2027 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
@@ -26,8 +26,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Configurer une application par variables d'environnement | ☐ |  ☒ | ☐ | ☐ |
 
 Notez le résultat de `docker --version` et de `docker run hello-world`, ou le message d'erreur exact en cas d'échec.
- - `docker --version` : Docker version 29.10.2, build 57d3ebd
+ - `docker --version` : 
+ ```bash
+ Docker version 29.10.2, build 57d3ebd
+ ```
+
  - `docker run hello-world` : 
+ ```bash
 Unable to find image 'hello-world:latest' locally
 latest: Pulling from library/hello-world
 4f55086f7dd0: Pull complete 
@@ -50,6 +55,7 @@ Share images, automate workflows, and more with a free Docker ID:
  https://hub.docker.com/
 For more examples and ideas, visit:
  https://docs.docker.com/get-started/
+```
 
 ---
 
@@ -57,22 +63,142 @@ For more examples and ideas, visit:
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| 21h30 - 21h58 | 1 | Exécution des commandes | Aucune | Non applicable |
+| 22h03 - 22h33 | 2 | Création des fichiers Docker, construction de l'image et test de l'application. | Aucune. | Non applicable. |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 
+### Partie 1 - Premiers conteneurs : sortie et interprétation
+
+**1. `docker run --rm hello-world`**
+
+Sortie : 
+```bash
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/`
+```
+Interprétation : lance un conteneur et le supprime automatiquement après son arrêt.
+
+**2. `docker run --rm php:8.3-cli php -v`**
+
+Sortie : 
+```bash
+Unable to find image 'php:8.3-cli' locally
+8.3-cli: Pulling from library/php
+7f268cb208f4: Pull complete 
+95e67d9a68c4: Pull complete 
+0c512769c254: Pull complete 
+729e5e614fa5: Pull complete 
+57f08b5e6e72: Pull complete 
+fd426132cc46: Pull complete 
+2353db6fb655: Pull complete 
+b07f20d7dfa7: Pull complete 
+03387bf029d0: Pull complete 
+f6cd98373707: Pull complete 
+90fafbd714e7: Download complete 
+f02713bdb8d8: Download complete 
+Digest: sha256:19b402dd653a148ab6f93d2d7e001d17dab084563d6236c357539e105947e6be
+Status: Downloaded newer image for php:8.3-cli
+PHP 8.3.38 (cli) (built: Dec 19 2026 02:27:54) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.3.38, Copyright (c) Zend Technologies
+with Zend OPcache v8.3.38, Copyright (c), by Zend Technologies
+```
+Interprétation : utilise PHP 8.3 dans Docker, indépendamment du PHP installé sur Windows (8.5.14).
+
+**3. `docker run --rm php:8.3-cli php -m`**
+
+Sortie : 
+```bash
+PS C:\Users\ZERAMBAY\m1-pret-materiel> docker run --rm php:8.3-cli php -m
+[PHP Modules]
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+hash
+iconv
+json
+libxml
+mbstring
+mysqlnd
+openssl
+pcre
+PDO
+pdo_sqlite
+Phar
+posix
+random
+readline
+Reflection
+session
+SimpleXML
+sodium
+SPL
+sqlite3
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zlib
+
+[Zend Modules]
+Zend OPcache
+```
+Interprétation : permet de vérifier les extensions disponibles dans le conteneur.
+
+**4. `docker images`**
+
+Sortie :
+```bash
+PS C:\Users\ZERAMBAY\m1-pret-materiel> docker images
+                                                                                                                                    i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   8c1bdbe92e92       25.9kB         9.49kB    U   
+php:8.3-cli          19b402dd653a        750MB          188MB        
+```
+Interprétation : affiche les images téléchargées localement.
+
+**5. `docker ps -a`**
+
+Sortie : 
+```bash
+PS C:\Users\ZERAMBAY\m1-pret-materiel> docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED       STATUS                   PORTS     NAMES
+0d38eca7b556   hello-world   "/hello"   2 hours ago   Exited (0) 2 hours ago             confident_hypatia
+```
+Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
+
 ### Questions posées par le TP
 
 **Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
 
-> Réponse :
+> Réponse : --rm supprime automatiquement le conteneur après son arrêt. -v permet de partager un dossier ou un fichier entre la machine hôte et le conteneur. La version de PHP peut être différente car le conteneur utilise celle définie dans son image Docker, indépendamment de celle installée sur la machine.
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+> Réponse : Pour installer les dépendances avant de copier le code. Ainsi, si seul le code change, Docker peut réutiliser la couche des dépendances au lieu de les réinstaller. Docker réutilise les couches déjà construites grâce au cache. Parce que public/ est le point d'entrée de l'application.
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
