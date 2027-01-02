@@ -67,7 +67,7 @@ For more examples and ideas, visit:
 | 22h03 - 22h33 | 2 | Création des fichiers Docker, construction de l'image et test de l'application. | Aucune. | Non applicable. |
 | 22h43 - 22h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable. |
 | 14h20 - 14h44 | 4 | test de la persistance des données avec et sans volume | Aucune. | Non applicable. |
-| | 5 | | | |
+| 14h44 - 15h02 | 5 | mesure du cache, construction des deux images et execution des commandes et modification des deux fichiers | Aucune. | Non applicable. |
 | | 6 | | | |
 
 ### Partie 1 - Premiers conteneurs : sortie et interprétation
@@ -210,7 +210,7 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : À chaque modification d'un fichier du projet, Docker devrait recalculer COPY . ., puis relancer composer install. Cela ralentirait les constructions.
 
 ---
 
@@ -234,9 +234,9 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 Avec volume : le prêt était conservé
 Avec `down -v` : le volume a été supprimé, et la base réinitialisée.
 Sans volume : l'équipement redevient disponible.
-- **Expérience B : durée de la 2e construction sans modification** :
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
-- **Expérience B : taille de l'image et couche la plus lourde** :
+- **Expérience B : durée de la 2e construction sans modification** : 11,31s
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : COPY . ., RUN composer dump-autoload --optimize, COPY docker/entrypoint.sh et RUN chmod +x /usr/local/bin/entrypoint.sh; pour `composer.json` : COPY composer.json composer.lock ./, RUN composer install, COPY . ., RUN composer dump-autoload --optimize, COPY docker/entrypoint.sh et RUN chmod +x /usr/local/bin/entrypoint.sh.
+- **Expérience B : taille de l'image et couche la plus lourde** : 775 MB sur disque (196 MB de contenu). Dans le Dockerfile, installation des paquets système : 38 MB.
 
 ---
 
