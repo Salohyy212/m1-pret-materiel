@@ -291,60 +291,59 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> une image est un modèle qui contient les éléments nécessaires à l'application. Un conteneur est une instance créée à partir de cette image
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> un volume permet de conserver les données même si le conteneur est supprimé.
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> pour éviter une réinitialisation des dépendances à chaque modification du code, je penses.
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> ça permet de modifier la configuration, comme le chemin de la base de données, sans modifier le code source.
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> il indique les fichiers et dossiers que Docker doit exclure du contexte de construction de l'image
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
-
+> avantage : Docker permet d'avoir un environnement identique sur plusieurs machines. Limite : le téléchargement des images et la construction des conteneurs peuvent prendre du temps et consommer de l'espace disque.
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le fonctionnement des volumes Docker et la conservation des données.
+- **Une notion encore floue** : Le fonctionnement du cache Docker et l'ordre des instructions dans le Dockerfile.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : test: ["CMD", "php", "-r", ...]
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
+  1. Stockage de données(sqlite : dans un fichier et un serveur : utilise un service)
+  2. sqlite ne nécessite pas de serveur à démarrer, contrairement à MySQL ou PostgreSQL.
+  3. un serveur de base de données est généralement mieux adapté à plusieurs utilisateurs et connexions simultanées.
 - **Question à poser en début de séance 7** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☒ |
+| Lire un `Dockerfile` | ☐ | ☒ | ☐ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☒ | ☐ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☒ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public
-- [ ] Captures dans `journal/seance-06/captures/`
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-06/` du dépôt public
+- [x] Captures dans `journal/seance-06/captures/`
 - [ ] Sources placées dans `seance-06/`, commits poussés
 - [ ] Tag `seance-06` créé et poussé
