@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
-| **Date** | 01/01/2027 |
+| **Date** | 01/01/2027 - 02/01/2027 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
@@ -65,8 +65,8 @@ For more examples and ideas, visit:
 |---|---|---|---|---|
 | 21h30 - 21h58 | 1 | Exécution des commandes | Aucune | Non applicable |
 | 22h03 - 22h33 | 2 | Création des fichiers Docker, construction de l'image et test de l'application. | Aucune. | Non applicable. |
-| 22h43 - 22h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable |
-| | 4 | | | |
+| 22h43 - 22h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable. |
+| 14h20 - 14h44 | 4 | test de la persistance des données avec et sans volume | Aucune. | Non applicable. |
 | | 5 | | | |
 | | 6 | | | |
 
