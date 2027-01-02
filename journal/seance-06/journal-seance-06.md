@@ -68,7 +68,7 @@ For more examples and ideas, visit:
 | 22h43 - 22h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable. |
 | 14h20 - 14h44 | 4 | test de la persistance des données avec et sans volume | Aucune. | Non applicable. |
 | 14h44 - 15h02 | 5 | mesure du cache, construction des deux images et execution des commandes et modification des deux fichiers | Aucune. | Non applicable. |
-| | 6 | | | |
+| 15h02 - 15h16 | 6 | Ajout et vérification du healthcheck Docker. | Aucune. | Non applicable. |
 
 ### Partie 1 - Premiers conteneurs : sortie et interprétation
 
@@ -246,7 +246,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : Partie 3 – Niveau 2.
+- **Partie / niveau** : Partie 3 - Niveau 2.
 - **Essai seul avant le prompt (durée, résultat)** : Tentative de configuration de Docker Compose, avec quelques difficultés.
 - **Prompt envoyé** : exemple de  configuration Docker Compose
 - **Réponse retenue (résumé)** : Configuration de `DB_FILE`, création du volume nommé et vérification de la persistance des prêts.
@@ -256,13 +256,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 6 - Niveau 3.
+- **Essai seul avant le prompt (durée, résultat)** : j'ai choisi le défi B, et j'ai essayé de commencer le controle de santé mais j'ai oublié quelque notion.
+- **Prompt envoyé** : comment ajouter un healthcheck à Docker Compose ?
+- **Réponse retenue (résumé)** : Ajout d'un contrôle HTTP dans le service web pour vérifier la disponibilité de l'application.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `docker compose config`, `docker compose up --build -d` et `docker compose ps`.
+- **Apprentissage (une phrase, avec vos mots)** : Le healthcheck permet à Docker de vérifier automatiquement si un service fonctionne correctement.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -280,10 +280,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-06/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Ajout d'un healthcheck dans docker-compose.yml, avec vérification HTTP de la page d'accueil toutes les 30 secondes.
+- **Résultat** (captures dans `journal/seance-06/captures/`) : docker compose ps affiche Up (healthy).
+- **Limites constatées** : Le contrôle vérifie uniquement que la page d'accueil répond avec le statut HTTP 200. Il ne garantit pas que toutes les fonctionnalités de l'application fonctionnent.
 
 ---
 
