@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU005831 |
 | **Nom et prénom** | ZERAMBAY Antsanarindra Salohy |
 | **Date** | 01/01/2027 - 02/01/2027 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h |
 | **Dépôt public** | https://github.com/Salohyy212/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | |
+| **Dernier commit** | b40b7d5 |
 | **Système et version de Docker** | Windows 11 - PHP 8.5.14 - Composer 2.11.4 - Docker version 29.10.2 |
 
 ---
@@ -65,7 +65,7 @@ For more examples and ideas, visit:
 |---|---|---|---|---|
 | 21h30 - 21h58 | 1 | Exécution des commandes | Aucune | Non applicable |
 | 22h03 - 22h33 | 2 | Création des fichiers Docker, construction de l'image et test de l'application. | Aucune. | Non applicable. |
-| 22h43 - 22h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable. |
+| 22h43 - 23h56  | 3 | Configuration de Docker Compose, utilisation de DB_FILE et vérification de la persistance des prêts.  | Aucune. | Non applicable. |
 | 14h20 - 14h44 | 4 | test de la persistance des données avec et sans volume | Aucune. | Non applicable. |
 | 14h44 - 15h02 | 5 | mesure du cache, construction des deux images et execution des commandes et modification des deux fichiers | Aucune. | Non applicable. |
 | 15h02 - 15h16 | 6 | Ajout et vérification du healthcheck Docker. | Aucune. | Non applicable. |
@@ -345,5 +345,5 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-06/` du dépôt public
 - [x] Captures dans `journal/seance-06/captures/`
-- [ ] Sources placées dans `seance-06/`, commits poussés
+- [x] Sources placées dans `seance-06/`, commits poussés
 - [ ] Tag `seance-06` créé et poussé
