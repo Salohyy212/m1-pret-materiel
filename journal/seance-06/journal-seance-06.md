@@ -206,7 +206,7 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : `/var/lib/docker/volumes/seance-06_donnees/_data`; la base sqlite
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -223,14 +223,17 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 | Logs d'un second démarrage : pas de recréation | Le message de création de la base n'est pas réapparu. | Oui |
 | Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | Le prêt créé est toujours présent après redémarrage. | Oui |
 | `docker compose down -v` puis `docker compose up` : état de la base | Le volume a été supprimé puis recréé. Une nouvelle base a été initialisée avec 4 équipements. | Oui |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | À tester. | — |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | Fonctionne après initialisation de la base avec php init.php | Oui |
 | `php tests/modeles.php` sur la machine hôte | 12 tests réussis, 0 échec. | Oui |
 
 ---
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** : 
+Avec volume : le prêt était conservé
+Avec `down -v` : le volume a été supprimé, et la base réinitialisée.
+Sans volume : l'équipement redevient disponible.
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
@@ -241,7 +244,7 @@ Interprétation : affiche tous les conteneurs, y compris ceux arrêtés.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 3
+### Échange n° 1
 
 - **Partie / niveau** : Partie 3 – Niveau 2.
 - **Essai seul avant le prompt (durée, résultat)** : Tentative de configuration de Docker Compose, avec quelques difficultés.
